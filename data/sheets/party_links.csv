@@ -1,0 +1,5 @@
+key,from_party,to_party,kind,happened,sources,notes
+ad-split-ac,ad,action-congress,split_into,2006-09,wiki-ad;wiki-acn,A faction of AD
+ac-into-apc,action-congress,apc,merged_into,2013,wiki-apc;wiki-acn,
+cpc-into-apc,cpc,apc,merged_into,2013,wiki-apc,
+anpp-into-apc,anpp,apc,merged_into,2013,wiki-apc,

@@ -1,0 +1,63 @@
+package server
+
+import (
+	"context"
+	"ctizin/internal/config"
+	"ctizin/internal/database"
+	"database/sql"
+	"fmt"
+	"log"
+	"net/http"
+	"time"
+
+	"github.com/gin-gonic/gin"
+)
+
+func NewRouter(ctx context.Context, cfg *config.Config) (*gin.Engine, error) {
+	_, err := connectPostgresWithRetries(ctx, cfg.ConnStr, 5, time.Second)
+	if err != nil {
+		return nil, fmt.Errorf("failed to connect to database: %w", err)
+	}
+
+	r := gin.Default()
+
+	r.HEAD("/health", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{"status": "ok"})
+	})
+
+	r.GET("/health", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{"status": "ok"})
+	})
+	return r, nil
+}
+
+func connectPostgresWithRetries(ctx context.Context, dsn string, attempts int, baseDelay time.Duration) (*sql.DB, error) {
+	if attempts <= 0 {
+		attempts = 1
+	}
+
+	if baseDelay <= 0 {
+		baseDelay = time.Second
+	}
+
+	var lastErr error
+
+	for attempt := 1; attempt <= attempts; attempt++ {
+		db, err := database.NewPostgresDB(ctx, dsn)
+		if err == nil {
+			return db, nil
+		}
+
+		lastErr = err
+		if attempt == attempts {
+			break
+		}
+
+		delay := baseDelay * time.Duration(attempt)
+		log.Printf("database connection attempt %d/%d failed: %v (retrying in %s)", attempt, attempts, err, delay)
+		time.Sleep(delay)
+	}
+
+	return nil, fmt.Errorf("database connection failed after %d attempts: %w", attempts, lastErr)
+
+}
