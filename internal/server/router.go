@@ -7,6 +7,7 @@ import (
 	"ctizin/internal/modules/elections"
 	"ctizin/internal/modules/offices"
 	"ctizin/internal/modules/people"
+	"ctizin/internal/modules/search"
 	"database/sql"
 	"fmt"
 	"log"
@@ -36,6 +37,7 @@ func NewRouter(ctx context.Context, cfg *config.Config) (*gin.Engine, error) {
 	offices.NewHandler(offices.NewPostgres(db)).Register(v1)
 	elections.NewHandler(elections.NewPostgres(db)).Register(v1)
 	people.NewHandler(people.NewPostgres(db)).Register(v1)
+	search.NewHandler(search.NewPostgres(db)).Register(v1)
 
 	return r, nil
 }
