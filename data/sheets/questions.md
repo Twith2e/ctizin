@@ -48,7 +48,7 @@ Rule used: a candidate is entered with votes only if a non-reference source I re
 ## Leads not yet read
 - Refused automated access (403): Guardian, TheCable, IWPR, News Nigeria, and the other Vanguard pages. Daily Post blocked; Pulse 404; Legit 410. Chrome opened some Vanguard and allAfrica pages; try the rest the same way. allAfrica English "Fashola Wins Lagos, Uduaghan Takes Delta" (16 Apr 2007) is behind a subscription: recorded as source allafrica-en-2007-fashola-wins, not read. The Chrome tool here could not open web.archive.org.
 - INEC's own 2019 file (wp1.inecnigeria.org/.../2019/10/LAGOS.pdf) does not load; recorded as source inec-2019-lagos, not read. INEC's 2011 page cited by eduweb: inecnigeria.org/?page_id=8457.
-- 2015 petition: search results (not opened) say the tribunal struck out Agbaje's petition on 1 July 2015 as incompetent, and that an appeal existed. The appeal's date and outcome are unconfirmed, so no court_rulings row was added.
+- 2015 petition: settled 2026-12-19 and entered as three rulings (tribunal 1 July 2015, Court of Appeal 26 Aug 2015, Supreme Court 20 Oct 2015). Sources: Sahara/PM News, TheNEWS, OfCounsel and the Supreme Court judgment text on TheNigeriaLawyer. Still unseen: the courts' own documents. The PDP's discontinued part of the appeal is mentioned only in the judgment text.
 - 2003: search results include opinion pieces and forum posts alleging INEC's website first showed a Williams lead. These are unverified claims and were not entered. Also unread: Reuters, 20 Apr 2003 (link redirects), EU observer report, African Elections Database.
 - Minor candidates: 1999 (any beyond the three), 2003 (four named on Wikipedia, parties unclear), 2007 (19 more; Sahara lists Pedro 29,836 with no party), 2011 (13 on eduweb), 2015 (Ogunseye, AD, 6,087 per Wikipedia), 2019 (Gbadamosi ADP, Beckley Accord, Fafowora ADC, Ogunsanya YPP and others).
 - Deputy governors for 1999 to 2019. Running mates are entered but their terms are not.
@@ -56,3 +56,8 @@ Rule used: a candidate is entered with votes only if a non-reference source I re
 
 ## Tinubu 2003 term (searched 2026-12-19, nothing found)
 No readable press source for the May 2003 oath. Several searches returned only Wikipedia mirrors. The GlobalSecurity/IRIN page of 29 May 2003 is about Obasanjo, not Tinubu. Femi Pedro's start date also conflicts on Wikipedia (14 Jan 2003 vs 29 May 2003). Needs a Nigerian press archive (Vanguard, Punch, ThisDay, Tribune) from May 2003.
+
+## Party memberships (worked on 2026-12-19)
+- Six of eight are now published, each with news sources. The sources show the person standing for or belonging to the party at some point; none give a joining or leaving date, so every start and end still rests on Wikipedia alone.
+- tinubu-ac (2006 to 2013) and tinubu-apc (2013 on) have no non-reference source. Vanguard's 13 Feb 2013 merger report (vanguardngr.com/2013/02/merger-latest-apc-oppositions-mega-party-emerges/) did not load its text in Chrome; try the amp version.
+- Fashola's start in the AC and Ambode's and Sanwo-Olu's APC joining dates are not sourced.

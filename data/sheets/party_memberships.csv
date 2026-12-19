@@ -1,9 +1,9 @@
 key,person,party,start,end,sources,notes
-tinubu-sdp,bola-tinubu,sdp-1990s,1992,1993,wiki-tinubu,Body text says joined 1991
-tinubu-ad,bola-tinubu,ad,1998,2006,wiki-tinubu,
+tinubu-sdp,bola-tinubu,sdp-1990s,1992,1993,wiki-tinubu;legit-tinubu-parties-2025,"Legit supports only that he won the 1992 Lagos West Senate seat under the SDP. Wikipedia body text says he joined in 1991"
+tinubu-ad,bola-tinubu,ad,1998,2006,wiki-tinubu;legit-tinubu-parties-2025;pmnews-1999-lagos;aluko-2003-south-west,"Sources show him standing for AD in 1999 and 2003, not when he joined or left"
 tinubu-ac,bola-tinubu,action-congress,2006,2013,wiki-tinubu,
 tinubu-apc,bola-tinubu,apc,2013,,wiki-tinubu,
-fashola-ac,babatunde-fashola,action-congress,unknown,2013,wiki-fashola,
-fashola-apc,babatunde-fashola,apc,2013,,wiki-fashola,
-ambode-apc,akinwunmi-ambode,apc,unknown,,wiki-ambode,Member by 2015; current status not checked
-sanwo-olu-apc,babajide-sanwo-olu,apc,unknown,,wiki-sanwo-olu,Member by 2018
+fashola-ac,babatunde-fashola,action-congress,unknown,2013,wiki-fashola;sahara-2007-results-so-far;pmnews-2011-lagos,"News sources show him standing for the AC in 2007 and ACN in 2011, not when he joined"
+fashola-apc,babatunde-fashola,apc,2013,,wiki-fashola;legit-lagos-apc-2027,"Legit (17 Sep 2026) shows him as an APC advisory co-chairman, not when he joined"
+ambode-apc,akinwunmi-ambode,apc,unknown,,wiki-ambode;channels-2015-lagos;withinnigeria-ambode-2021;legit-lagos-apc-2027,"APC candidate in 2015 (Channels), revalidated membership 13 Feb 2021, APC advisory co-chairman Sep 2026. Joining date not sourced"
+sanwo-olu-apc,babajide-sanwo-olu,apc,unknown,,wiki-sanwo-olu;impact-sanwo-olu-2019;legit-lagos-apc-2027,"APC governor from 2019 (Impact) and chairman of the Lagos APC 2027 campaign council (Legit, Sep 2026). Joining date not sourced"
