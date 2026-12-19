@@ -132,7 +132,7 @@ func (r *Postgres) candidacies(ctx context.Context, electionID int64) ([]domain.
 
 func (r *Postgres) rulings(ctx context.Context, electionID int64) ([]domain.CourtRuling, error) {
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT cr.slug, cr.court, cr.decided_on, cr.summary, COALESCE(rs.status, 'unverified')
+		SELECT cr.id, cr.slug, cr.court, cr.decided_on, cr.summary, COALESCE(rs.status, 'unverified')
 		FROM court_rulings cr
 		LEFT JOIN record_status rs ON rs.record_type = 'court_ruling' AND rs.record_id = cr.id
 		WHERE cr.election_id = $1 ORDER BY cr.decided_on, cr.id`, electionID)
@@ -145,13 +145,27 @@ func (r *Postgres) rulings(ctx context.Context, electionID int64) ([]domain.Cour
 	for rows.Next() {
 		var c domain.CourtRuling
 		var on time.Time
-		if err := rows.Scan(&c.Slug, &c.Court, &on, &c.Summary, &c.Status); err != nil {
+		if err := rows.Scan(&c.ID, &c.Slug, &c.Court, &on, &c.Summary, &c.Status); err != nil {
 			return nil, err
 		}
 		c.DecidedOn = database.DateString(on)
 		out = append(out, c)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	ids := make([]int64, len(out))
+	for i := range out {
+		ids[i] = out[i].ID
+	}
+	cites, err := database.Citations(ctx, r.db, "court_ruling_id", ids)
+	if err != nil {
+		return nil, err
+	}
+	for i := range out {
+		out[i].Citations = cites[out[i].ID]
+	}
+	return out, nil
 }
 
 func (r *Postgres) List(ctx context.Context, f Filter) ([]domain.Election, error) {

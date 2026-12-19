@@ -55,11 +55,13 @@ type Candidacy struct {
 }
 
 type CourtRuling struct {
-	Slug      string `json:"slug"`
-	Court     string `json:"court"`
-	DecidedOn string `json:"decided_on"`
-	Summary   string `json:"summary"`
-	Status    Status `json:"status"`
+	ID        int64      `json:"-"`
+	Slug      string     `json:"slug"`
+	Court     string     `json:"court"`
+	DecidedOn string     `json:"decided_on"`
+	Summary   string     `json:"summary"`
+	Status    Status     `json:"status"`
+	Citations []Citation `json:"citations,omitempty"`
 }
 
 // Election is one contest for one office on one date. The totals are nil when unknown.
