@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Format, vet, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"; echo "$unformatted"; exit 1
+          fi
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go build ./...
+
+  # Applies every migration (and rolls them back and forward again) on an empty
+  # database, then checks the research sheets load. This catches broken
+  # migrations and CSV mistakes before they reach the real database.
+  database:
+    name: Migrations and sheets
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: civora
+          POSTGRES_PASSWORD: civora
+          POSTGRES_DB: civora
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U civora"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DB_CONN_STR: postgres://civora:civora@localhost:5432/civora?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install goose
+        run: go install github.com/pressly/goose/v3/cmd/goose@v3.30.2
+      - name: Migrate up
+        run: goose -dir migrations postgres "$DB_CONN_STR" up
+      - name: Migrate all the way down
+        run: goose -dir migrations postgres "$DB_CONN_STR" down-to 0
+      - name: Migrate up again
+        run: goose -dir migrations postgres "$DB_CONN_STR" up
+      - name: Check the sheets (dry run)
+        run: go run ./cmd/import -dry-run
+      - name: Import the sheets
+        run: go run ./cmd/import -reason "CI import"
+      - name: Import again (must change nothing)
+        run: |
+          go run ./cmd/import -reason "CI re-import" | tee reimport.txt
+          grep -q "published this run: 0" reimport.txt
