@@ -53,3 +53,6 @@ Rule used: a candidate is entered with votes only if a non-reference source I re
 - Minor candidates: 1999 (any beyond the three), 2003 (four named on Wikipedia, parties unclear), 2007 (19 more; Sahara lists Pedro 29,836 with no party), 2011 (13 on eduweb), 2015 (Ogunseye, AD, 6,087 per Wikipedia), 2019 (Gbadamosi ADP, Beckley Accord, Fafowora ADC, Ogunsanya YPP and others).
 - Deputy governors for 1999 to 2019. Running mates are entered but their terms are not.
 - Per-LGA results: Impact (2019) prints all 20 LGAs for the top two; no table holds them yet.
+
+## Tinubu 2003 term (searched 2026-12-19, nothing found)
+No readable press source for the May 2003 oath. Several searches returned only Wikipedia mirrors. The GlobalSecurity/IRIN page of 29 May 2003 is about Obasanjo, not Tinubu. Femi Pedro's start date also conflicts on Wikipedia (14 Jan 2003 vs 29 May 2003). Needs a Nigerian press archive (Vanguard, Punch, ThisDay, Tribune) from May 2003.
