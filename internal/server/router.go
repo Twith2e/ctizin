@@ -4,6 +4,9 @@ import (
 	"context"
 	"ctizin/internal/config"
 	"ctizin/internal/database"
+	"ctizin/internal/modules/elections"
+	"ctizin/internal/modules/offices"
+	"ctizin/internal/modules/people"
 	"database/sql"
 	"fmt"
 	"log"
@@ -14,7 +17,7 @@ import (
 )
 
 func NewRouter(ctx context.Context, cfg *config.Config) (*gin.Engine, error) {
-	_, err := connectPostgresWithRetries(ctx, cfg.ConnStr, 5, time.Second)
+	db, err := connectPostgresWithRetries(ctx, cfg.ConnStr, 5, time.Second)
 	if err != nil {
 		return nil, fmt.Errorf("failed to connect to database: %w", err)
 	}
@@ -28,6 +31,12 @@ func NewRouter(ctx context.Context, cfg *config.Config) (*gin.Engine, error) {
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
+
+	v1 := r.Group("/api/v1")
+	offices.NewHandler(offices.NewPostgres(db)).Register(v1)
+	elections.NewHandler(elections.NewPostgres(db)).Register(v1)
+	people.NewHandler(people.NewPostgres(db)).Register(v1)
+
 	return r, nil
 }
 

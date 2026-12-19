@@ -1,0 +1,74 @@
+package offices
+
+import (
+	"context"
+	"ctizin/internal/database"
+	"ctizin/internal/domain"
+	"database/sql"
+	"errors"
+)
+
+type Postgres struct{ db *sql.DB }
+
+func NewPostgres(db *sql.DB) *Postgres { return &Postgres{db: db} }
+
+func (r *Postgres) FindBySlug(ctx context.Context, slug string) (*domain.Office, error) {
+	var o domain.Office
+	var desc sql.NullString
+	err := r.db.QueryRowContext(ctx, `
+		SELECT o.slug, o.name, ot.slug, ot.name, ot.level, ot.description
+		FROM offices o JOIN office_types ot ON ot.id = o.office_type_id
+		WHERE o.slug = $1`, slug).
+		Scan(&o.Slug, &o.Name, &o.Type.Slug, &o.Type.Name, &o.Type.Level, &desc)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, ErrNotFound
+	}
+	o.Type.Description = desc.String
+	return &o, err
+}
+
+const termSelect = database.TermSelect + `
+	WHERE t.published AND o.slug = $1`
+
+func scanTerm(row interface{ Scan(...any) error }) (domain.Term, int64, error) {
+	return database.ScanTerm(row)
+}
+
+func (r *Postgres) HolderOn(ctx context.Context, officeSlug, date string) (*domain.Term, error) {
+	row := r.db.QueryRowContext(ctx, termSelect+`
+		AND t.start_precision = 'day' AND t.start_date <= $2::date
+		AND (t.end_date IS NULL OR $2::date < t.end_date)
+		ORDER BY (t.capacity = 'substantive') DESC, t.start_date DESC
+		LIMIT 1`, officeSlug, date)
+	t, id, err := scanTerm(row)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, ErrNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+	cites, err := database.Citations(ctx, r.db, "term_id", []int64{id})
+	if err != nil {
+		return nil, err
+	}
+	t.Citations = cites[id]
+	return &t, nil
+}
+
+func (r *Postgres) Terms(ctx context.Context, officeSlug string) ([]domain.Term, error) {
+	rows, err := r.db.QueryContext(ctx, termSelect+` ORDER BY t.start_date NULLS FIRST, t.id`, officeSlug)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var out []domain.Term
+	for rows.Next() {
+		t, _, err := scanTerm(rows)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, t)
+	}
+	return out, rows.Err()
+}
