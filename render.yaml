@@ -1,0 +1,12 @@
+# Render blueprint for the API. The database lives on Neon, not here, because
+# Render's free Postgres expires after 30 days. See DEPLOY.md.
+services:
+  - type: web
+    name: civora-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DB_CONN_STR
+        sync: false # paste the Neon connection string in the Render dashboard

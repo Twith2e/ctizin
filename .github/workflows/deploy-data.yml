@@ -1,0 +1,73 @@
+name: Deploy data
+
+# Applies the migrations and imports the research sheets into the production
+# database, then asks the UI to refresh its cached pages. Run it by hand from
+# the Actions tab after the sheets change. It is a dry run unless you untick the box.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: check the sheets, save nothing"
+        type: boolean
+        default: true
+      migrate:
+        description: "Apply pending migrations first"
+        type: boolean
+        default: true
+      reason:
+        description: "Recorded in the revision log"
+        type: string
+        default: "sheet import from GitHub Actions"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-data
+  cancel-in-progress: false
+
+jobs:
+  deploy-data:
+    runs-on: ubuntu-latest
+    env:
+      DB_CONN_STR: ${{ secrets.PRODUCTION_DB_CONN_STR }}
+    steps:
+      - name: Check the secrets are set
+        run: |
+          if [ -z "$DB_CONN_STR" ]; then
+            echo "Add the repository secret PRODUCTION_DB_CONN_STR (the Neon connection string)."; exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install goose
+        if: ${{ inputs.migrate }}
+        run: go install github.com/pressly/goose/v3/cmd/goose@v3.30.2
+      - name: Migrate
+        if: ${{ inputs.migrate && !inputs.dry_run }}
+        run: goose -dir migrations postgres "$DB_CONN_STR" up
+      - name: Show pending migrations (dry run)
+        if: ${{ inputs.migrate && inputs.dry_run }}
+        run: goose -dir migrations postgres "$DB_CONN_STR" status
+      - name: Import the sheets
+        env:
+          REASON: ${{ inputs.reason }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            go run ./cmd/import -dry-run
+          else
+            go run ./cmd/import -reason "$REASON"
+          fi
+      - name: Refresh the UI's cached pages
+        if: ${{ !inputs.dry_run }}
+        env:
+          UI_URL: ${{ secrets.UI_URL }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: |
+          if [ -z "$UI_URL" ] || [ -z "$REVALIDATE_SECRET" ]; then
+            echo "UI_URL or REVALIDATE_SECRET is not set, so the cache was not refreshed. Pages refresh within the hour anyway."; exit 0
+          fi
+          curl -fsS -X POST "$UI_URL/api/revalidate" -H "x-revalidate-secret: $REVALIDATE_SECRET"
