@@ -63,12 +63,24 @@ func (r *Postgres) Terms(ctx context.Context, officeSlug string) ([]domain.Term,
 	defer rows.Close()
 
 	var out []domain.Term
+	var ids []int64
 	for rows.Next() {
-		t, _, err := scanTerm(rows)
+		t, id, err := scanTerm(rows)
 		if err != nil {
 			return nil, err
 		}
 		out = append(out, t)
+		ids = append(ids, id)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	cites, err := database.Citations(ctx, r.db, "term_id", ids)
+	if err != nil {
+		return nil, err
+	}
+	for i := range out {
+		out[i].Citations = cites[ids[i]]
+	}
+	return out, nil
 }
