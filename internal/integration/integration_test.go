@@ -507,3 +507,38 @@ func TestCannotRemoveTheLastSource(t *testing.T) {
 		}
 	})
 }
+
+// While Yar'Adua was incapacitated Jonathan was acting president. The lookup
+// must keep the substantive holder and report the acting one beside them.
+func TestHolderReportsActingHolder(t *testing.T) {
+	const president = "/offices/president-nigeria/holder?on="
+	tests := []struct {
+		on, holder, acting string // acting "" means none
+	}{
+		{"2010-02-08", "umaru-yaradua", ""},                  // day before the resolutions
+		{"2010-02-09", "umaru-yaradua", "goodluck-jonathan"}, // first acting day
+		{"2010-05-05", "umaru-yaradua", "goodluck-jonathan"}, // last day of both
+		{"2010-05-06", "goodluck-jonathan", ""},              // Jonathan is now substantive
+	}
+	for _, tt := range tests {
+		t.Run(tt.on, func(t *testing.T) {
+			var h domain.Term
+			if code := get(t, president+tt.on, &h); code == 404 {
+				t.Skip("presidential data not loaded")
+			} else if code != 200 {
+				t.Fatalf("code = %d", code)
+			}
+			if h.Person.Slug != tt.holder {
+				t.Errorf("holder = %s, want %s", h.Person.Slug, tt.holder)
+			}
+			switch {
+			case tt.acting == "" && h.Acting != nil:
+				t.Errorf("acting = %s, want none", h.Acting.Person.Slug)
+			case tt.acting != "" && (h.Acting == nil || h.Acting.Person.Slug != tt.acting):
+				t.Errorf("acting = %v, want %s", h.Acting, tt.acting)
+			case h.Acting != nil && len(h.Acting.Citations) == 0:
+				t.Error("acting holder has no citations")
+			}
+		})
+	}
+}

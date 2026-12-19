@@ -77,4 +77,7 @@ type Term struct {
 	Election    string       `json:"election,omitempty"` // slug of the election that produced it
 	Status      Status       `json:"status"`
 	Citations   []Citation   `json:"citations,omitempty"`
+	// Acting is set only by the holder lookup: the acting holder in force on
+	// that day alongside this substantive one.
+	Acting *Term `json:"acting,omitempty"`
 }

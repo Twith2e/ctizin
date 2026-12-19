@@ -35,9 +35,27 @@ func scanTerm(row interface{ Scan(...any) error }) (domain.Term, int64, error) {
 }
 
 func (r *Postgres) HolderOn(ctx context.Context, officeSlug, date string) (*domain.Term, error) {
+	t, err := r.termOn(ctx, officeSlug, date, "")
+	if err != nil {
+		return nil, err
+	}
+	// An acting holder can serve alongside the substantive one, for example
+	// while the president is incapacitated. Report both, never swap them.
+	if t.Capacity == domain.CapacitySubstantive {
+		a, err := r.termOn(ctx, officeSlug, date, "AND t.capacity = 'acting'")
+		if err != nil && !errors.Is(err, ErrNotFound) {
+			return nil, err
+		}
+		t.Acting = a
+	}
+	return t, nil
+}
+
+// termOn finds the best published term in force on a date; extra narrows it.
+func (r *Postgres) termOn(ctx context.Context, officeSlug, date, extra string) (*domain.Term, error) {
 	row := r.db.QueryRowContext(ctx, termSelect+`
 		AND t.start_precision = 'day' AND t.start_date <= $2::date
-		AND (t.end_date IS NULL OR $2::date < t.end_date)
+		AND (t.end_date IS NULL OR $2::date < t.end_date) `+extra+`
 		ORDER BY (t.capacity = 'substantive') DESC, t.start_date DESC
 		LIMIT 1`, officeSlug, date)
 	t, id, err := scanTerm(row)
