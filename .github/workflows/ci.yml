@@ -74,3 +74,5 @@ jobs:
         run: |
           go run ./cmd/import -reason "CI re-import" | tee reimport.txt
           grep -q "published this run: 0" reimport.txt
+      - name: Integration tests (API against the imported data)
+        run: TEST_DB_CONN_STR="$DB_CONN_STR" go test ./internal/integration -v

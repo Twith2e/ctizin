@@ -1,0 +1,509 @@
+// Package integration runs the API against a real Postgres that has the
+// migrations applied and the research sheets imported.
+//
+// It is skipped unless TEST_DB_CONN_STR is set, so a plain `go test ./...`
+// never needs a database. CI sets it. To run it locally:
+//
+//	TEST_DB_CONN_STR="$DB_CONN_STR" go test ./internal/integration -v
+//
+// The tests only read, apart from the publish-gate tests, which write inside a
+// transaction that is always rolled back. They are still meant for a throwaway
+// database; they assert facts that come from the sheets, so they also act as a
+// check on the sheets.
+package integration
+
+import (
+	"context"
+	"ctizin/internal/domain"
+	"ctizin/internal/modules/elections"
+	"ctizin/internal/modules/offices"
+	"ctizin/internal/modules/people"
+	"ctizin/internal/modules/search"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"os"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/gin-gonic/gin"
+	"github.com/lib/pq"
+)
+
+const office = "governor-lagos"
+
+var (
+	testDB *sql.DB
+	api    *gin.Engine
+)
+
+func TestMain(m *testing.M) {
+	dsn := os.Getenv("TEST_DB_CONN_STR")
+	if dsn == "" {
+		fmt.Println("integration tests skipped: set TEST_DB_CONN_STR to run them")
+		os.Exit(0)
+	}
+	db, err := sql.Open("postgres", dsn)
+	if err == nil {
+		err = db.PingContext(context.Background())
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "cannot reach TEST_DB_CONN_STR:", err)
+		os.Exit(1)
+	}
+	testDB = db
+
+	gin.SetMode(gin.TestMode)
+	api = gin.New()
+	v1 := api.Group("/api/v1")
+	offices.NewHandler(offices.NewPostgres(db)).Register(v1)
+	elections.NewHandler(elections.NewPostgres(db)).Register(v1)
+	people.NewHandler(people.NewPostgres(db)).Register(v1)
+	search.NewHandler(search.NewPostgres(db)).Register(v1)
+
+	code := m.Run()
+	db.Close()
+	os.Exit(code)
+}
+
+// ---- helpers ----
+
+type envelope struct {
+	Status string          `json:"status"`
+	Data   json.RawMessage `json:"data"`
+	Error  *struct {
+		Code string `json:"code"`
+	} `json:"error"`
+}
+
+// get calls the API and decodes data into out (when out is not nil and the call succeeded).
+func get(t *testing.T, path string, out any) int {
+	t.Helper()
+	w := httptest.NewRecorder()
+	api.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/api/v1"+path, nil))
+	var env envelope
+	if err := json.Unmarshal(w.Body.Bytes(), &env); err != nil {
+		t.Fatalf("GET %s: not JSON: %v: %s", path, err, w.Body)
+	}
+	if w.Code == 200 && out != nil {
+		if err := json.Unmarshal(env.Data, out); err != nil {
+			t.Fatalf("GET %s: cannot decode data: %v", path, err)
+		}
+	}
+	return w.Code
+}
+
+func column(t *testing.T, query string, args ...any) []string {
+	t.Helper()
+	rows, err := testDB.Query(query, args...)
+	if err != nil {
+		t.Fatalf("%s: %v", query, err)
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var s string
+		if err := rows.Scan(&s); err != nil {
+			t.Fatal(err)
+		}
+		out = append(out, s)
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
+
+func set(ss []string) map[string]bool {
+	m := map[string]bool{}
+	for _, s := range ss {
+		m[s] = true
+	}
+	return m
+}
+
+// expectedStatus restates the evidence rules independently of the SQL view:
+// an unresolved contradiction makes a record disputed; otherwise a supporting
+// primary source makes it verified; otherwise two supporting publishers that
+// are not reference works make it corroborated.
+func expectedStatus(cites []domain.Citation) domain.Status {
+	publishers := map[string]bool{}
+	primary := false
+	for _, c := range cites {
+		if c.Stance == "contradicts" && c.Resolution == "" {
+			return domain.StatusDisputed
+		}
+		if c.Stance != "supports" {
+			continue
+		}
+		if c.Source.Kind == domain.SourcePrimary {
+			primary = true
+		}
+		if c.Source.Kind != domain.SourceReference {
+			publishers[strings.ToLower(c.Source.Publisher)] = true
+		}
+	}
+	switch {
+	case primary:
+		return domain.StatusVerified
+	case len(publishers) >= 2:
+		return domain.StatusCorroborated
+	}
+	return domain.StatusUnverified
+}
+
+func hasSupportNotReference(cites []domain.Citation) bool {
+	for _, c := range cites {
+		if c.Stance == "supports" && c.Source.Kind != domain.SourceReference {
+			return true
+		}
+	}
+	return false
+}
+
+// ---- publishing rules ----
+
+// Nothing unpublished may reach a visitor, whichever endpoint they use.
+func TestUnpublishedNeverLeaks(t *testing.T) {
+	unpubTerms := set(column(t, `SELECT slug FROM terms WHERE NOT published`))
+	unpubCands := set(column(t, `SELECT slug FROM candidacies WHERE NOT published`))
+	unpubElections := column(t, `SELECT slug FROM elections WHERE NOT published`)
+	t.Logf("unpublished: %d terms, %d candidacies, %d elections", len(unpubTerms), len(unpubCands), len(unpubElections))
+
+	var terms []domain.Term
+	if code := get(t, "/offices/"+office+"/terms", &terms); code != 200 {
+		t.Fatalf("terms: %d", code)
+	}
+	for _, tm := range terms {
+		if unpubTerms[tm.Slug] {
+			t.Errorf("office terms list contains unpublished term %s", tm.Slug)
+		}
+	}
+
+	for _, slug := range column(t, `SELECT slug FROM people`) {
+		var p domain.Profile
+		if code := get(t, "/people/"+slug, &p); code != 200 {
+			t.Errorf("person %s: %d", slug, code)
+			continue
+		}
+		for _, tm := range p.Terms {
+			if unpubTerms[tm.Slug] {
+				t.Errorf("profile %s contains unpublished term %s", slug, tm.Slug)
+			}
+		}
+		for _, c := range p.Candidacies {
+			if unpubCands[c.Slug] {
+				t.Errorf("profile %s contains unpublished candidacy %s", slug, c.Slug)
+			}
+		}
+	}
+
+	for _, slug := range unpubElections {
+		if code := get(t, "/elections/"+slug, nil); code != 404 {
+			t.Errorf("unpublished election %s answered %d, want 404", slug, code)
+		}
+	}
+	var list []domain.Election
+	get(t, "/elections", &list)
+	hidden := set(unpubElections)
+	for _, e := range list {
+		if hidden[e.Slug] {
+			t.Errorf("election list contains unpublished election %s", e.Slug)
+		}
+		var full domain.Election
+		get(t, "/elections/"+e.Slug, &full)
+		for _, c := range full.Candidacies {
+			if unpubCands[c.Slug] {
+				t.Errorf("election %s contains unpublished candidacy %s", e.Slug, c.Slug)
+			}
+		}
+	}
+
+	// A holder lookup must not return an unpublished term, on any day it covers.
+	rows, err := testDB.Query(`SELECT slug, start_date FROM terms WHERE NOT published AND start_precision = 'day'`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var slug string
+		var start time.Time
+		if err := rows.Scan(&slug, &start); err != nil {
+			t.Fatal(err)
+		}
+		var h domain.Term
+		if get(t, "/offices/"+office+"/holder?on="+start.Format("2006-01-02"), &h) == 200 && h.Slug == slug {
+			t.Errorf("holder lookup returned unpublished term %s", slug)
+		}
+	}
+}
+
+// The status shown must follow from the sources shown.
+func TestStatusFollowsEvidence(t *testing.T) {
+	check := func(what string, got domain.Status, cites []domain.Citation) {
+		t.Helper()
+		if want := expectedStatus(cites); got != want {
+			t.Errorf("%s: status %q, but its %d citations give %q", what, got, len(cites), want)
+		}
+		if !hasSupportNotReference(cites) {
+			t.Errorf("%s is published with no supporting source beyond reference works", what)
+		}
+	}
+
+	var terms []domain.Term
+	get(t, "/offices/"+office+"/terms", &terms)
+	if len(terms) == 0 {
+		t.Fatal("no published terms to check")
+	}
+	for _, tm := range terms {
+		check("term "+tm.Slug, tm.Status, tm.Citations)
+	}
+
+	var list []domain.Election
+	get(t, "/elections", &list)
+	for _, e := range list {
+		var full domain.Election
+		get(t, "/elections/"+e.Slug, &full)
+		check("election "+e.Slug, full.Status, full.Citations)
+		for _, c := range full.Candidacies {
+			check("candidacy "+c.Slug, c.Status, c.Citations)
+		}
+		for _, r := range full.Rulings {
+			if got, want := r.Status, expectedStatus(r.Citations); got != want {
+				t.Errorf("ruling %s: status %q, but its citations give %q", r.Slug, got, want)
+			}
+		}
+	}
+}
+
+// ---- who held office ----
+
+func TestHolderOn(t *testing.T) {
+	tests := []struct {
+		on, want string // want is a person slug; "" means no published holder
+	}{
+		{"2012-01-01", "babatunde-fashola"},
+		{"2015-05-28", "babatunde-fashola"}, // last day of his term: the end date is exclusive
+		{"2015-05-29", "akinwunmi-ambode"},  // first day of the next
+		{"2019-05-28", "akinwunmi-ambode"},
+		{"2019-05-29", "babajide-sanwo-olu"},
+		{"1990-01-01", ""}, // before any governor
+	}
+	for _, tt := range tests {
+		t.Run(tt.on, func(t *testing.T) {
+			var h domain.Term
+			code := get(t, "/offices/"+office+"/holder?on="+tt.on, &h)
+			switch {
+			case tt.want == "" && code != 404:
+				t.Errorf("code = %d, want 404", code)
+			case tt.want != "" && code != 200:
+				t.Errorf("code = %d, want 200", code)
+			case tt.want != "" && h.Person.Slug != tt.want:
+				t.Errorf("holder = %s, want %s", h.Person.Slug, tt.want)
+			}
+		})
+	}
+}
+
+// A term whose start is only known to the year or month must never be matched
+// by a day lookup.
+func TestHolderIgnoresImpreciseStarts(t *testing.T) {
+	slugs := column(t, `SELECT slug FROM terms WHERE published AND start_precision <> 'day'`)
+	if len(slugs) == 0 {
+		t.Skip("no published term with an imprecise start in the data")
+	}
+	for _, slug := range slugs {
+		var start string
+		if err := testDB.QueryRow(`SELECT start_date::text FROM terms WHERE slug = $1`, slug).Scan(&start); err != nil {
+			t.Fatal(err)
+		}
+		var h domain.Term
+		if get(t, "/offices/"+office+"/holder?on="+start, &h) == 200 && h.Slug == slug {
+			t.Errorf("term %s has an imprecise start but was matched by day %s", slug, start)
+		}
+	}
+}
+
+func TestUnknownRecordsAre404(t *testing.T) {
+	for _, path := range []string{"/offices/nope", "/offices/nope/terms", "/offices/nope/holder?on=2012-01-01", "/elections/nope", "/people/nope"} {
+		if code := get(t, path, nil); code != 404 {
+			t.Errorf("GET %s = %d, want 404", path, code)
+		}
+	}
+}
+
+// ---- search ----
+
+func TestSearch(t *testing.T) {
+	find := func(q string) domain.SearchResults {
+		t.Helper()
+		var r domain.SearchResults
+		if code := get(t, "/search?q="+url.QueryEscape(q), &r); code != 200 {
+			t.Fatalf("search %q: %d", q, code)
+		}
+		return r
+	}
+	hasPerson := func(r domain.SearchResults, slug string) *domain.PersonHit {
+		for i := range r.People {
+			if r.People[i].Slug == slug {
+				return &r.People[i]
+			}
+		}
+		return nil
+	}
+
+	for _, q := range []string{"sanwo", "sanwoolu", "Sanwo-Olu", "SANWO OLU", "olu"} {
+		if hasPerson(find(q), "babajide-sanwo-olu") == nil {
+			t.Errorf("search %q did not find Sanwo-Olu", q)
+		}
+	}
+	if h := hasPerson(find("adegboye"), "ade-dosunmu"); h == nil || h.MatchedName == "" {
+		t.Errorf("search by alias should find Ade Dosunmu and say which name matched, got %+v", h)
+	}
+	if r := find("lagos 2019"); len(r.Elections) != 1 || r.Elections[0].Slug != "lagos-gov-2019" {
+		t.Errorf("search \"lagos 2019\" = %+v, want only lagos-gov-2019", r.Elections)
+	}
+	if r := find("governor"); len(r.Offices) != 1 || r.Offices[0].Slug != office {
+		t.Errorf("search \"governor\" offices = %+v", r.Offices)
+	}
+	// The exact name ranks above a name that merely contains the query.
+	if r := find("fashola"); len(r.People) == 0 || r.People[0].Slug != "babatunde-fashola" {
+		t.Errorf("search \"fashola\" = %+v", r.People)
+	}
+	if r := find("'; DROP TABLE people;--"); len(r.People)+len(r.Offices)+len(r.Elections) != 0 {
+		t.Errorf("injection string matched something: %+v", r)
+	}
+	if code := get(t, "/search?q=x", nil); code != 400 {
+		t.Errorf("one-letter query = %d, want 400", code)
+	}
+
+	// Anyone with nothing published must stay out of search.
+	for _, slug := range column(t, `
+		SELECT p.slug FROM people p
+		WHERE NOT EXISTS (SELECT 1 FROM terms t WHERE t.person_id = p.id AND t.published)
+		  AND NOT EXISTS (SELECT 1 FROM candidacies c JOIN elections e ON e.id = c.election_id AND e.published
+		                  WHERE c.person_id = p.id AND c.published)`) {
+		var name string
+		if err := testDB.QueryRow(`SELECT full_name FROM people WHERE slug = $1`, slug).Scan(&name); err != nil {
+			t.Fatal(err)
+		}
+		if hasPerson(find(name), slug) != nil {
+			t.Errorf("%s has nothing published but appears in search", slug)
+		}
+	}
+}
+
+// ---- the publish gate, in the database itself ----
+
+func pqCode(err error) string {
+	var pe *pq.Error
+	if errors.As(err, &pe) {
+		return string(pe.Code)
+	}
+	return ""
+}
+
+// inTx runs fn in a transaction that is always rolled back.
+func inTx(t *testing.T, fn func(tx *sql.Tx)) {
+	t.Helper()
+	tx, err := testDB.Begin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	fn(tx)
+}
+
+func mustExec(t *testing.T, tx *sql.Tx, q string, args ...any) {
+	t.Helper()
+	if _, err := tx.Exec(q, args...); err != nil {
+		t.Fatalf("%s: %v", q, err)
+	}
+}
+
+func TestPublishNeedsASupportingSource(t *testing.T) {
+	var id int64
+	err := testDB.QueryRow(`
+		SELECT t.id FROM terms t
+		WHERE NOT t.published AND NOT EXISTS (
+			SELECT 1 FROM citations c JOIN sources s ON s.id = c.source_id
+			WHERE c.term_id = t.id AND c.stance = 'supports' AND s.kind <> 'reference')
+		LIMIT 1`).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		t.Skip("no unpublished term without a real source in the data")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Run("refused with only reference sources", func(t *testing.T) {
+		inTx(t, func(tx *sql.Tx) {
+			mustExec(t, tx, `UPDATE terms SET published = true WHERE id = $1`, id)
+			_, err := tx.Exec(`SET CONSTRAINTS ALL IMMEDIATE`)
+			if pqCode(err) != "23514" {
+				t.Fatalf("publishing without a supporting source: err = %v, want check_violation", err)
+			}
+		})
+	})
+
+	t.Run("allowed once a supporting source is added", func(t *testing.T) {
+		inTx(t, func(tx *sql.Tx) {
+			slug := fmt.Sprintf("itest-%d", time.Now().UnixNano())
+			var sid int64
+			if err := tx.QueryRow(`
+				INSERT INTO sources (slug, title, publisher, kind, url, retrieved_on)
+				VALUES ($1, 'Integration test', 'Test Press', 'news', 'https://example.test/x', CURRENT_DATE)
+				RETURNING id`, slug).Scan(&sid); err != nil {
+				t.Fatal(err)
+			}
+			mustExec(t, tx, `INSERT INTO citations (source_id, stance, term_id) VALUES ($1, 'supports', $2)`, sid, id)
+			mustExec(t, tx, `UPDATE terms SET published = true WHERE id = $1`, id)
+			if _, err := tx.Exec(`SET CONSTRAINTS ALL IMMEDIATE`); err != nil {
+				t.Fatalf("publishing with a supporting source failed: %v", err)
+			}
+		})
+	})
+
+	t.Run("a reference work does not count, even as a second source", func(t *testing.T) {
+		inTx(t, func(tx *sql.Tx) {
+			slug := fmt.Sprintf("itest-ref-%d", time.Now().UnixNano())
+			var sid int64
+			if err := tx.QueryRow(`
+				INSERT INTO sources (slug, title, publisher, kind, url, retrieved_on)
+				VALUES ($1, 'Integration test', 'Test Encyclopaedia', 'reference', 'https://example.test/y', CURRENT_DATE)
+				RETURNING id`, slug).Scan(&sid); err != nil {
+				t.Fatal(err)
+			}
+			mustExec(t, tx, `INSERT INTO citations (source_id, stance, term_id) VALUES ($1, 'supports', $2)`, sid, id)
+			mustExec(t, tx, `UPDATE terms SET published = true WHERE id = $1`, id)
+			if _, err := tx.Exec(`SET CONSTRAINTS ALL IMMEDIATE`); pqCode(err) != "23514" {
+				t.Fatalf("err = %v, want check_violation", err)
+			}
+		})
+	})
+}
+
+// Removing the last real source from a published record must be refused too.
+func TestCannotRemoveTheLastSource(t *testing.T) {
+	var id int64
+	err := testDB.QueryRow(`SELECT id FROM terms WHERE published LIMIT 1`).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		t.Skip("no published term")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	inTx(t, func(tx *sql.Tx) {
+		mustExec(t, tx, `
+			DELETE FROM citations c USING sources s
+			WHERE s.id = c.source_id AND c.term_id = $1 AND c.stance = 'supports' AND s.kind <> 'reference'`, id)
+		if _, err := tx.Exec(`SET CONSTRAINTS ALL IMMEDIATE`); pqCode(err) != "23514" {
+			t.Fatalf("deleting every real source of a published term: err = %v, want check_violation", err)
+		}
+	})
+}
