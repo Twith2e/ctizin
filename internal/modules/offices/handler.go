@@ -14,10 +14,19 @@ type Handler struct{ repo Repository }
 func NewHandler(repo Repository) *Handler { return &Handler{repo: repo} }
 
 func (h *Handler) Register(r gin.IRouter) {
+	r.GET("/offices", h.list)
 	g := r.Group("/offices/:slug")
 	g.GET("", h.get)
 	g.GET("/holder", h.holder)
 	g.GET("/terms", h.terms)
+}
+
+func (h *Handler) list(c *gin.Context) {
+	os, err := h.repo.List(c.Request.Context())
+	if h.failed(c, err) {
+		return
+	}
+	response.OK(c, os)
 }
 
 func (h *Handler) get(c *gin.Context) {

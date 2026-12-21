@@ -10,6 +10,8 @@ import (
 var ErrNotFound = errors.New("not found")
 
 type Repository interface {
+	// List returns every office, federal first and then by place name.
+	List(ctx context.Context) ([]domain.Office, error)
 	// FindBySlug returns one office.
 	FindBySlug(ctx context.Context, slug string) (*domain.Office, error)
 	// HolderOn returns who held the office on a date (YYYY-MM-DD).

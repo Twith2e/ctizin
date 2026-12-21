@@ -337,6 +337,31 @@ func TestUnknownRecordsAre404(t *testing.T) {
 	}
 }
 
+// ---- offices grouped by place ----
+
+func TestOfficesCarryTheirPlace(t *testing.T) {
+	var list []domain.Office
+	if code := get(t, "/offices", &list); code != 200 {
+		t.Fatalf("GET /offices: %d", code)
+	}
+	if len(list) == 0 || list[0].Type.Level != domain.LevelFederal {
+		t.Fatalf("federal offices should come first: %+v", list)
+	}
+	places := map[string]string{}
+	for _, o := range list {
+		places[o.Slug] = o.Place.Name
+	}
+	for slug, want := range map[string]string{"governor-ogun": "Ogun State", "governor-lagos": "Lagos State", "president-nigeria": "Nigeria"} {
+		if places[slug] != want {
+			t.Errorf("office %s place = %q, want %q", slug, places[slug], want)
+		}
+	}
+	var e domain.Election
+	if code := get(t, "/elections/ogun-gov-2019", &e); code != 200 || e.Office.Place.Name != "Ogun State" {
+		t.Errorf("election place = %q (HTTP %d), want Ogun State", e.Office.Place.Name, code)
+	}
+}
+
 // ---- search ----
 
 func TestSearch(t *testing.T) {

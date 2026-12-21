@@ -16,11 +16,12 @@ func NewPostgres(db *sql.DB) *Postgres { return &Postgres{db: db} }
 const electionSelect = `
 	SELECT e.id, e.slug, e.held_on, e.cycle, e.kind, e.status,
 	       e.registered, e.accredited, e.valid_votes, e.rejected_votes,
-	       o.slug, o.name, ot.slug, ot.name, ot.level,
+	       o.slug, o.name, ot.slug, ot.name, ot.level, g.slug, g.name, g.kind,
 	       COALESCE(rs.status, 'unverified')
 	FROM elections e
 	JOIN offices o ON o.id = e.office_id
 	JOIN office_types ot ON ot.id = o.office_type_id
+	JOIN geo_units g ON g.id = o.geo_unit_id
 	LEFT JOIN record_status rs ON rs.record_type = 'election' AND rs.record_id = e.id
 	WHERE e.published`
 
@@ -34,6 +35,7 @@ func scanElection(row interface{ Scan(...any) error }) (domain.Election, int64, 
 	err := row.Scan(&id, &e.Slug, &held, &e.Cycle, &e.Kind, &e.ElectionStatus,
 		&registered, &accredited, &valid, &rejected,
 		&e.Office.Slug, &e.Office.Name, &e.Office.Type.Slug, &e.Office.Type.Name, &e.Office.Type.Level,
+		&e.Office.Place.Slug, &e.Office.Place.Name, &e.Office.Place.Kind,
 		&e.Status)
 	e.HeldOn = database.DateString(held)
 	e.Registered, e.Accredited = nullInt(registered), nullInt(accredited)

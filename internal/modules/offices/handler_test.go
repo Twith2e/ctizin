@@ -7,6 +7,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/gin-gonic/gin"
@@ -16,6 +17,7 @@ type fakeRepo struct {
 	office    *domain.Office
 	term      *domain.Term
 	terms     []domain.Term
+	list      []domain.Office
 	err       error
 	gotOffice string
 	gotDate   string
@@ -41,6 +43,10 @@ func (f *fakeRepo) HolderOn(_ context.Context, officeSlug, date string) (*domain
 		return nil, ErrNotFound
 	}
 	return f.term, nil
+}
+
+func (f *fakeRepo) List(_ context.Context) ([]domain.Office, error) {
+	return f.list, f.err
 }
 
 func (f *fakeRepo) Terms(_ context.Context, _ string) ([]domain.Term, error) {
@@ -170,4 +176,15 @@ func TestTerms(t *testing.T) {
 			t.Fatalf("code = %d, want 500", w.Code)
 		}
 	})
+}
+
+func TestList(t *testing.T) {
+	repo := &fakeRepo{list: []domain.Office{{Slug: "a", Place: domain.Place{Name: "Ogun"}}}}
+	w := serve(repo, "/offices")
+	if w.Code != 200 || !strings.Contains(w.Body.String(), `"place":{"slug":"","name":"Ogun"`) {
+		t.Fatalf("got %d %s", w.Code, w.Body)
+	}
+	if w := serve(&fakeRepo{err: errors.New("db down")}, "/offices"); w.Code != 500 {
+		t.Fatalf("db error: got %d, want 500", w.Code)
+	}
 }

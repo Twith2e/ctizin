@@ -16,6 +16,14 @@ type OfficeType struct {
 	Description string `json:"description,omitempty"`
 }
 
+// Place is the geographic unit an office belongs to: a state, or the country
+// for federal offices. Clients group offices and elections by it.
+type Place struct {
+	Slug string `json:"slug"`
+	Name string `json:"name"`
+	Kind string `json:"kind"`
+}
+
 // Office is one seat, such as the governorship of one state.
 // It exists independently of whoever holds it.
 type Office struct {
@@ -23,6 +31,7 @@ type Office struct {
 	Slug      string     `json:"slug"`
 	Name      string     `json:"name"`
 	Type      OfficeType `json:"type"`
+	Place     Place      `json:"place"`
 	GeoUnitID int64      `json:"-"`
 }
 
