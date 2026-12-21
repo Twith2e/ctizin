@@ -68,3 +68,9 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - 2003 and 2007 vote counts come from Wikipedia only. No readable news page gives them.
 - Terms for Osoba, Daniel (both) and Amosun's first term have no source for their dates. Only Wikipedia's list of governors supports them, so they stay unpublished.
 - Every Ogun election with news support rests on one publisher, so none is corroborated yet.
+
+## INEC primary documents
+
+- INEC rebuilt its site. Old /wp-content/uploads PDF links now return 404. Documents live under https://www.inecnigeria.org/documents/resources/downloads/ , for example REPORT-OF-THE-2019-GENERAL-ELECTION.pdf (about 42 MB) and Presidential-Election-Analysis-2015.pdf (a 19-slide PowerPoint export, 1.2 MB, PDF metadata from April 2017, text in embedded fonts). Neither could be read with the tools available: no PDF text extraction is installed, and the fetch tool refuses files over 10 MB.
+- The 2011 report and the 2023 report were not found on the new site's document list. IReV (inecelectionresults.ng) shows only recent and mock elections.
+- The 2027 dates now come from INEC's own calendar (presidential 16 Jan 2027, governorship 6 Feb 2027).
