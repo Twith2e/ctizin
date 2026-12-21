@@ -368,8 +368,20 @@ func TestSearch(t *testing.T) {
 	if r := find("lagos 2019"); len(r.Elections) != 1 || r.Elections[0].Slug != "lagos-gov-2019" {
 		t.Errorf("search \"lagos 2019\" = %+v, want only lagos-gov-2019", r.Elections)
 	}
-	if r := find("governor"); len(r.Offices) != 1 || r.Offices[0].Slug != office {
-		t.Errorf("search \"governor\" offices = %+v", r.Offices)
+	// Every state has a governor office, so a bare "governor" finds them all.
+	hasOffice := func(r domain.SearchResults, slug string) bool {
+		for _, o := range r.Offices {
+			if o.Slug == slug {
+				return true
+			}
+		}
+		return false
+	}
+	if r := find("governor"); !hasOffice(r, office) {
+		t.Errorf("search \"governor\" offices = %+v, want to include %s", r.Offices, office)
+	}
+	if r := find("ogun 2019"); len(r.Elections) != 1 || r.Elections[0].Slug != "ogun-gov-2019" {
+		t.Errorf("search \"ogun 2019\" = %+v, want only ogun-gov-2019", r.Elections)
 	}
 	// The exact name ranks above a name that merely contains the query.
 	if r := find("fashola"); len(r.People) == 0 || r.People[0].Slug != "babatunde-fashola" {

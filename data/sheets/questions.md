@@ -61,3 +61,10 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - Six of eight are now published, each with news sources. The sources show the person standing for or belonging to the party at some point; none give a joining or leaving date, so every start and end still rests on Wikipedia alone.
 - tinubu-ac (2006 to 2013) and tinubu-apc (2013 on) have no non-reference source. Vanguard's 13 Feb 2013 merger report (vanguardngr.com/2013/02/merger-latest-apc-oppositions-mega-party-emerges/) did not load its text in Chrome; try the amp version.
 - Fashola's start in the AC and Ambode's and Sanwo-Olu's APC joining dates are not sourced.
+
+## Ogun pilot
+
+- 1999 Ogun governorship (9 Jan 1999) is not entered. Wikipedia gives Osoba (AD) 247,154 and an unnamed PDP candidate 122,139, with turnout totals that disagree with each other (369,293 versus 391,395 valid). No news page naming the runner-up was found.
+- 2003 and 2007 vote counts come from Wikipedia only. No readable news page gives them.
+- Terms for Osoba, Daniel (both) and Amosun's first term have no source for their dates. Only Wikipedia's list of governors supports them, so they stay unpublished.
+- Every Ogun election with news support rests on one publisher, so none is corroborated yet.
