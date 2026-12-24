@@ -100,3 +100,14 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - Cross River, Kebbi and Taraba now have geo units and offices (dates and capitals from memory, NOT SOURCED).
 - Off-cycle 2023 (Bayelsa, Imo and Kogi, 11 November 2023): not entered; only Wikipedia was read.
 - No terms yet for any of these states.
+
+## Governors' terms, 2019 and 2023 (2026-12-24)
+
+- 52 terms entered: 26 for 29 May 2019 and 26 for 29 May 2023, for every state with 2019 or 2023 data except Lagos and Ogun (done earlier) and Imo.
+- 2019 sources: Daily Trust (lists all 29 states sworn in on 29 May 2019, names only eight governors) and Channels (29 took the oath that Wednesday, 17 states captioned). The person for most states is the winner INEC declared on its EC8E form, so the link from person to swearing-in is an inference. Business Day's roundup (Sanwo-olu, Ihedioha, Babagana, 26 others) returned 403 and was not read.
+- 2023 sources: Channels names all 28 governors and the oath date. ThisDay names 16 of them (not Adamawa, Benue, Cross River, Jigawa, Kano, Kebbi, Kwara, Nasarawa, Niger, Sokoto, Yobe or Zamfara), so those 2023 terms are single-publisher (unverified) and the rest corroborated. ThisDay prints Umo Eno as 'Bassey Eno'.
+- Imo has no terms. Ihedioha was declared winner in 2019 and the Supreme Court reversed it in January 2020 (from memory, not sourced); a term for him with no end date would be wrong. Needs a source for the ruling, Uzodinma's oath and his November 2023 re-election.
+- Cross River, Kebbi and Taraba 2019 terms have no candidacy (their 2019 elections are not entered); the governors (Ayade, Bagudu, Ishaku) are named by Daily Trust only and their party is not entered.
+- Adamawa's 2023 term has no linked candidacy: the 2023 election is not entered.
+- All 2019 terms end on 29 May 2023 as 'term_completed'. I did not check each state for a governor who left early between 2019 and 2023.
+- Terms before 29 May 2019 are not entered for any new state.
