@@ -136,4 +136,15 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - Ondo: Aiyedatiwa's acting period from 13 December 2023 (ThisDay) is not entered. The 27 December 2023 oath date is ThisDay's URL; no page read prints the date of Akeredolu's death. Legit prints the Ondo 2024 poll as 19 November; ThisDay quotes 16 November.
 - Anambra 2025: ThisDay's table has no candidate names; names come from the ICIR and Legit, which spell the runner-up's first name three ways (Nicholas, Akachukwu, Nkachukwu). Part of the ICIR page was not read verbatim.
 - Court pass still to do for all seven (Edo 2024, Ondo 2024 and Anambra 2025 results were challenged; Ondo's tribunal and Court of Appeal are only in a search summary).
-- Batch 2 still to do: Bayelsa, Kogi, Osun.
+
+## Off-cycle batch 2 (Bayelsa, Kogi, Osun), 2026-12-24
+
+- Entered: Bayelsa 2019 and 2023, Kogi 2019 and 2023, Osun 2022; terms for Diri (2020, 2024), Bello (2020), Ododo (2024), Oyetola (2018) and Adeleke (2022). Geo units and offices for the three states (dates and capitals from memory).
+- Bayelsa 2019 is the second court-decided governorship after Imo 2019: Lyon `won_overturned`, Diri `won_by_court`, ruling row `bayelsa-2019-supreme-court`. Only ThisDay was read for the ruling and Diri's first oath, and neither page prints a calendar date (the 13 and 14 February 2020 dates come from the URLs and 'barely 24 hours to his inauguration'). A second publisher is wanted.
+- Bayelsa 2023: Channels is the only page read; Sylva's party (APC) is not printed on the page read. Other outlets print Sylva as 115,262. APC's petition was pending at Diri's second oath (search summary only, not read).
+- Kogi 2019: Channels and ThisDay disagree on the returning officer (Umar vs Garba). Akpoti (SDP) 9,482 is Channels only. Bello's oath date (27 January 2020) is inferred from ThisDay's 'yesterday'; Channels' own 2020 page 404'd and TheCable returned 403 to the fetch agent. His first term from 27 January 2016 is not entered.
+- Kogi 2023: Nairametrics only. Its page says the supplementary poll in 59 units would not hold because the margin was too large, which conflicts with the 18 November supplementary poll in other reports; not resolved. Ajaka's petition is not entered.
+- Osun 2022: Nairametrics only for the result; Channels for Adeleke's oath, but neither the oath administrator nor the deputy is on the page. Oyetola's 2018 term has no candidacy link (the 2018 election is not entered). Oyetola's petition against Adeleke is not researched.
+- Gaps before each state's first sourced term: Bayelsa before 14 February 2020 (Lyon never took office; Dickson until 2019 and the 2019 gap are not entered), Kogi before 27 January 2020, Osun before 27 November 2018.
+- Holder lookups return the office with an empty `place` object (slug, name and kind are blank); the office list and the office endpoint carry it. Worth fixing in the holder query.
+- Court pass still to do for all three, plus Osun 2022 and Kogi 2019 and 2023 petitions.
