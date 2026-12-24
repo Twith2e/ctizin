@@ -580,3 +580,70 @@ func TestHolderReportsActingHolder(t *testing.T) {
 		})
 	}
 }
+
+// ---- photos ----
+
+func TestPhotosCarryTheirLicence(t *testing.T) {
+	var prof domain.Profile
+	if code := get(t, "/people/bola-tinubu", &prof); code != 200 {
+		t.Fatalf("GET /people/bola-tinubu: %d", code)
+	}
+	ph := prof.Person.Photo
+	if ph == nil {
+		t.Fatal("bola-tinubu should have a photo")
+	}
+	if !strings.HasPrefix(ph.URL, "https://") || ph.Credit == "" || ph.License == "" || !strings.HasPrefix(ph.SourceURL, "https://") {
+		t.Errorf("a photo must come with its credit, licence and source page: %+v", ph)
+	}
+
+	// The same photo rides along wherever the person appears.
+	var h domain.Term
+	if code := get(t, "/offices/president-nigeria/holder?on=2024-01-01", &h); code != 200 || h.Person.Photo == nil {
+		t.Errorf("holder should carry the photo (HTTP %d): %+v", code, h.Person.Photo)
+	}
+	var e domain.Election
+	if code := get(t, "/elections/lagos-gov-2023", &e); code != 200 {
+		t.Fatalf("GET election: %d", code)
+	}
+	withPhoto := 0
+	for _, c := range e.Candidacies {
+		if c.Person.Photo != nil {
+			withPhoto++
+		}
+	}
+	if withPhoto == 0 {
+		t.Error("no candidate in lagos-gov-2023 carries a photo; the election payload should")
+	}
+
+	// A person with no free image has no photo object, not an empty one.
+	var none domain.Profile
+	if code := get(t, "/people/valentine-ozigbo", &none); code != 200 || none.Person.Photo != nil {
+		t.Errorf("a person without a photo should have none (HTTP %d): %+v", code, none.Person.Photo)
+	}
+}
+
+func TestPhotoRulesAreEnforcedByTheDatabase(t *testing.T) {
+	const ins = `INSERT INTO people (slug, full_name, sort_name, photo_path, photo_credit, photo_license, photo_source_url, photo_retrieved_on)
+		VALUES ('photo-test', 'Photo Test', 'Test, Photo', $1, $2, $3, $4, $5)`
+	ok := []any{"https://upload.wikimedia.org/x.jpg", "A. Author / Wikimedia Commons", "cc-by-sa-4.0", "https://commons.wikimedia.org/wiki/File:x.jpg", "2026-12-24"}
+	for name, mut := range map[string]func([]any){
+		"missing licence":      func(a []any) { a[2] = nil },
+		"missing source page":  func(a []any) { a[3] = nil },
+		"non-free licence":     func(a []any) { a[2] = "all-rights-reserved" },
+		"unversioned licence":  func(a []any) { a[2] = "cc-by" },
+		"non-https image":      func(a []any) { a[0] = "http://example.com/x.jpg" },
+		"non-https source URL": func(a []any) { a[3] = "ftp://example.com/x" },
+	} {
+		args := append([]any(nil), ok...)
+		mut(args)
+		inTx(t, func(tx *sql.Tx) {
+			_, err := tx.Exec(ins, args...)
+			if pqCode(err) != "23514" {
+				t.Errorf("%s: want a check violation (23514), got %v", name, err)
+			}
+		})
+	}
+	inTx(t, func(tx *sql.Tx) {
+		mustExec(t, tx, ins, ok...)
+	})
+}

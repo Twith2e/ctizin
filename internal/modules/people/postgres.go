@@ -20,12 +20,14 @@ func (r *Postgres) Profile(ctx context.Context, slug string) (*domain.Profile, e
 		bp, dp   sql.NullString
 		gender   sql.NullString
 		personID int64
+		photo    database.PhotoScan
 	)
 	err := r.db.QueryRowContext(ctx, `
 		SELECT id, slug, full_name, sort_name, gender,
-		       birth_date, birth_date_precision, death_date, death_date_precision
+		       birth_date, birth_date_precision, death_date, death_date_precision,
+		       `+database.PhotoColumns("people")+`
 		FROM people WHERE slug = $1`, slug).
-		Scan(&personID, &p.Person.Slug, &p.Person.FullName, &p.Person.SortName, &gender, &bd, &bp, &dd, &dp)
+		Scan(append([]any{&personID, &p.Person.Slug, &p.Person.FullName, &p.Person.SortName, &gender, &bd, &bp, &dd, &dp}, photo.Dest()...)...)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}
@@ -33,6 +35,7 @@ func (r *Postgres) Profile(ctx context.Context, slug string) (*domain.Profile, e
 		return nil, err
 	}
 	p.Person.Gender = gender.String
+	p.Person.Photo = photo.Photo()
 	if bp.Valid {
 		b := database.Partial(bd, bp)
 		p.Person.BirthDate = &b

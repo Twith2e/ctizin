@@ -159,3 +159,18 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - Kano 2019: the Supreme Court judgment is read from Channels only; the 22 November 2019 Court of Appeal date is from a BusinessDay live update about the Supreme Court hearing.
 - Bayelsa 2019 is still single-publisher (ThisDay); Pulse 404'd, Legit 410'd, Channels' later pages were not found.
 - The election `status` stays `held` for all of these: none of the courts' final decisions annulled a result that stands in the data. Zamfara 2019 and Imo 2019 are covered by `won_by_court` and `won_overturned` on the candidacies.
+
+## Senators: plan and Lagos pilot findings (2026-12-24, nothing entered yet)
+
+- Model, no migration needed: office type `senator` (federal); one geo unit of kind `senatorial_district` per district (109), linked `part_of` its state; one office per district (`senator-lagos-central`); a general election per district per cycle (2019, 2023); by-elections as `by_election`; terms start at the Assembly's inauguration (9th: 11 June 2019 per nass.gov.ng; 10th: 13 June 2023, source not yet read) and end on death, resignation or the next inauguration.
+- Read so far for Lagos: ThisDay 2019-02-25 (Central 2019: Oluremi Tinubu APC 131,735, Onitiri David PDP 89,107, 14 candidates); ThisDay 2023-02-28 (Central: Eshinlokun APC 131,828, Gomez PDP 69,320; East: Abiru APC 178,646, Akodada PDP 80,249; West: Adebule APC 361,296, Adewale PDP 248,653); Channels and Nairametrics 2020-06-15 (Osinowo, Lagos East, died Monday 15 June 2020; ages 64 and 65).
+- Not read: Lagos East and West 2019 results (search summaries: Osinowo APC about 145,839 vs Oyefusi PDP 90,354; Adeola APC 323,817 vs Rhodes-Vivour PDP 243,516, from Wikipedia only), the December 2020 Lagos East by-election (summaries: Abiru 89,204, Gbadamosi 11,257), each senator's own oath date, and the 10th Senate inauguration. The INEC district PDFs 404'd and the news pages that carry them are mostly 403.
+- Search summaries mixed up the Lagos winners repeatedly (they named Ashafa, Tinubu and Eshinlokun for the wrong districts and years), so none of them is used.
+
+## Person photos (2026-12-24)
+
+- 44 of the 69 people who have held a term have a photo; the other 25 show initials. A photo needs all five `people.csv` photo columns (URL, credit, licence, source page, date retrieved) or none. The database only accepts public domain, CC0, CC BY and CC BY-SA with a version.
+- Matching: each photo is the lead image of the person's English Wikipedia article, and Commons gave the author and licence. Nobody checked by eye that the face matches the name; the match basis is in each person's notes. Two lead images were rejected: Ambode's (an oil painting) and Badaru Abubakar's (licence just "Attribution").
+- We link to the image on Wikimedia's servers; nothing is hosted here. A scripted HEAD check of the 44 URLs got HTTP 429 from Wikimedia after the first 14 (their robot policy), so only those 14 are known to resolve; the rest follow the same standard thumbnail URL pattern. Look at the pages in a real browser before relying on them. If traffic grows, Wikimedia asks sites to host their own copies; that would mean downloading the files.
+- Runners-up and minor candidates are not covered (few have free images). Photos would need adding for the 2019 and 2023 governors who have no Wikipedia lead image (e.g. Ganduje, Wike, Uzodimma, Soludo).
+- The UI caches profile pages for an hour, and the cache survives a rebuild: after changing photos, clear `.next` locally or call the revalidate route on the deployed site.

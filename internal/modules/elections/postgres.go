@@ -89,8 +89,10 @@ func (r *Postgres) candidacies(ctx context.Context, electionID int64) ([]domain.
 	rows, err := r.db.QueryContext(ctx, `
 		SELECT c.id, c.slug, c.ballot_status, c.votes, c.outcome,
 		       p.slug, p.full_name, p.sort_name,
+		       `+database.PhotoColumns("p")+`,
 		       pa.slug, pa.name, pa.acronym,
 		       rm.slug, rm.full_name, rm.sort_name,
+		       `+database.PhotoColumns("rm")+`,
 		       COALESCE(rs.status, 'unverified')
 		FROM candidacies c
 		JOIN people p ON p.id = c.person_id
@@ -113,18 +115,24 @@ func (r *Postgres) candidacies(ctx context.Context, electionID int64) ([]domain.
 			votes                  sql.NullInt64
 			paSlug, paName, paAcr  sql.NullString
 			rmSlug, rmName, rmSort sql.NullString
+			photo, rmPhoto         database.PhotoScan
 		)
-		if err := rows.Scan(&id, &c.Slug, &c.BallotStatus, &votes, &c.Outcome,
-			&c.Person.Slug, &c.Person.FullName, &c.Person.SortName,
-			&paSlug, &paName, &paAcr, &rmSlug, &rmName, &rmSort, &c.Status); err != nil {
+		dest := []any{&id, &c.Slug, &c.BallotStatus, &votes, &c.Outcome,
+			&c.Person.Slug, &c.Person.FullName, &c.Person.SortName}
+		dest = append(dest, photo.Dest()...)
+		dest = append(dest, &paSlug, &paName, &paAcr, &rmSlug, &rmName, &rmSort)
+		dest = append(dest, rmPhoto.Dest()...)
+		dest = append(dest, &c.Status)
+		if err := rows.Scan(dest...); err != nil {
 			return nil, nil, err
 		}
+		c.Person.Photo = photo.Photo()
 		c.Votes = nullInt(votes)
 		if paSlug.Valid {
 			c.Party = &domain.Party{Slug: paSlug.String, Name: paName.String, Acronym: paAcr.String}
 		}
 		if rmSlug.Valid {
-			c.RunningMate = &domain.Person{Slug: rmSlug.String, FullName: rmName.String, SortName: rmSort.String}
+			c.RunningMate = &domain.Person{Slug: rmSlug.String, FullName: rmName.String, SortName: rmSort.String, Photo: rmPhoto.Photo()}
 		}
 		out = append(out, c)
 		ids = append(ids, id)

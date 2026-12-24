@@ -8,7 +8,16 @@ type Person struct {
 	Gender    string       `json:"gender,omitempty"`
 	BirthDate *PartialDate `json:"birth_date,omitempty"`
 	DeathDate *PartialDate `json:"death_date,omitempty"`
-	PhotoPath string       `json:"photo_path,omitempty"`
+	Photo     *Photo       `json:"photo,omitempty"`
+}
+
+// Photo is an openly licensed image we link to. It is only ever published with
+// its author, its licence and the page that shows the licence.
+type Photo struct {
+	URL       string `json:"url"`
+	Credit    string `json:"credit"`
+	License   string `json:"license"`
+	SourceURL string `json:"source_url"`
 }
 
 type Party struct {

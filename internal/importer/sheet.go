@@ -71,6 +71,28 @@ func (rc *rowCtx) fail(col, format string, args ...any) {
 
 func (rc *rowCtx) get(col string) string { return rc.vals[col] }
 
+// photo reads the five photo cells. They are all blank or all filled in: an
+// image is never published without its author, licence and source page.
+func (rc *rowCtx) photo() []any {
+	cols := []string{"photo_url", "photo_credit", "photo_license", "photo_source_url", "photo_retrieved_on"}
+	filled := 0
+	for _, c := range cols {
+		if rc.vals[c] != "" {
+			filled++
+		}
+	}
+	if filled == 0 {
+		return []any{nil, nil, nil, nil, nil}
+	}
+	for _, c := range cols {
+		if rc.vals[c] == "" {
+			rc.fail(c, "required when any photo column is filled in")
+		}
+	}
+	return []any{rc.opt("photo_url"), rc.opt("photo_credit"), rc.opt("photo_license"),
+		rc.opt("photo_source_url"), rc.fullDate("photo_retrieved_on", false)}
+}
+
 func (rc *rowCtx) req(col string) any {
 	v := rc.vals[col]
 	if v == "" {

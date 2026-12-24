@@ -87,14 +87,18 @@ func specs() []spec {
 		},
 		{
 			file: "people.csv", table: "people", updatedAt: true, cite: "person_id",
-			needs: []string{"full_name", "sort_name", "gender", "birth_date"},
+			needs: []string{"full_name", "sort_name", "gender", "birth_date",
+				"photo_url", "photo_credit", "photo_license", "photo_source_url", "photo_retrieved_on"},
 			columns: []column{
 				{"full_name", ""}, {"sort_name", ""}, {"gender", ""},
 				{"birth_date", "date"}, {"birth_date_precision", "date_precision"},
+				{"photo_path", ""}, {"photo_credit", ""}, {"photo_license", ""},
+				{"photo_source_url", ""}, {"photo_retrieved_on", "date"},
 			},
 			build: func(rc *rowCtx) []any {
 				d, p := rc.knownDate("birth_date")
-				return []any{rc.req("full_name"), rc.req("sort_name"), rc.opt("gender"), d, p}
+				row := []any{rc.req("full_name"), rc.req("sort_name"), rc.opt("gender"), d, p}
+				return append(row, rc.photo()...)
 			},
 		},
 		{
