@@ -1,3 +1,6 @@
 key,from,to,kind,valid_from,valid_to,sources,notes
 ft-lagos-into-lagos,federal-territory-lagos,lagos,merged_into,1967-05-27,,wiki-lagos-governors;thisday-lagos-colony-2017,
 western-region-to-lagos,western-region,lagos,split_into,1967-05-27,,thisday-lagos-colony-2017,"Ikeja, Ikorodu, Epe and Badagry added to the old Colony of Lagos"
+lagos-central-in-lagos,lagos-central,lagos,part_of,1999-01-01,,inec-lagos-central-senate-2019,"Start date matches the district's year from memory, NOT SOURCED yet"
+lagos-east-in-lagos,lagos-east,lagos,part_of,1999-01-01,,inec-lagos-east-senate-2019,"Start date matches the district's year from memory, NOT SOURCED yet"
+lagos-west-in-lagos,lagos-west,lagos,part_of,1999-01-01,,inec-lagos-west-senate-2019,"Start date matches the district's year from memory, NOT SOURCED yet"

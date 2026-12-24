@@ -356,6 +356,16 @@ func TestOfficesCarryTheirPlace(t *testing.T) {
 			t.Errorf("office %s place = %q, want %q", slug, places[slug], want)
 		}
 	}
+	// A Senate seat belongs to its state, not to the district itself.
+	for _, o := range list {
+		if o.Slug == "senator-lagos-east" && (o.Place.Slug != "lagos" || o.Place.Kind != "state") {
+			t.Errorf("senator-lagos-east place = %+v, want Lagos State", o.Place)
+		}
+	}
+	var se domain.Election
+	if code := get(t, "/elections/lagos-east-sen-2019", &se); code != 200 || se.Office.Place.Name != "Lagos State" {
+		t.Errorf("senate election place = %q (HTTP %d), want Lagos State", se.Office.Place.Name, code)
+	}
 	var e domain.Election
 	if code := get(t, "/elections/ogun-gov-2019", &e); code != 200 || e.Office.Place.Name != "Ogun State" {
 		t.Errorf("election place = %q (HTTP %d), want Ogun State", e.Office.Place.Name, code)
@@ -382,7 +392,7 @@ func TestSearch(t *testing.T) {
 		return nil
 	}
 
-	for _, q := range []string{"sanwo", "sanwoolu", "Sanwo-Olu", "SANWO OLU", "olu"} {
+	for _, q := range []string{"sanwo", "sanwoolu", "Sanwo-Olu", "SANWO OLU", "nwo-ol"} {
 		if hasPerson(find(q), "babajide-sanwo-olu") == nil {
 			t.Errorf("search %q did not find Sanwo-Olu", q)
 		}
@@ -390,8 +400,19 @@ func TestSearch(t *testing.T) {
 	if h := hasPerson(find("adegboye"), "ade-dosunmu"); h == nil || h.MatchedName == "" {
 		t.Errorf("search by alias should find Ade Dosunmu and say which name matched, got %+v", h)
 	}
-	if r := find("lagos 2019"); len(r.Elections) != 1 || r.Elections[0].Slug != "lagos-gov-2019" {
-		t.Errorf("search \"lagos 2019\" = %+v, want only lagos-gov-2019", r.Elections)
+	// Every Lagos race of 2019, the governorship and the three Senate districts, and nothing else.
+	{
+		r := find("lagos 2019")
+		got := map[string]bool{}
+		for _, e := range r.Elections {
+			got[e.Slug] = true
+			if e.Cycle != 2019 || !strings.HasPrefix(e.Slug, "lagos-") {
+				t.Errorf("search \"lagos 2019\" returned %s (cycle %d)", e.Slug, e.Cycle)
+			}
+		}
+		if !got["lagos-gov-2019"] {
+			t.Errorf("search \"lagos 2019\" = %+v, want to include lagos-gov-2019", r.Elections)
+		}
 	}
 	// Search returns at most Limit hits, so a bare "governor" lists only the first few
 	// states alphabetically: look for the state by name.

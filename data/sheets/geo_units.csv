@@ -38,3 +38,6 @@ ekiti,Ekiti State,state,Ado-Ekiti,1996-10-01,day,,,"Start date from memory, NOT 
 bayelsa,Bayelsa State,state,Yenagoa,1996-10-01,day,,,"Start date from memory, NOT SOURCED yet. Capital from memory, NOT SOURCED yet"
 kogi,Kogi State,state,Lokoja,1991-08-27,day,,,"Start date from memory, NOT SOURCED yet. Capital from memory, NOT SOURCED yet"
 osun,Osun State,state,Osogbo,1991-08-27,day,,,"Start date from memory, NOT SOURCED yet. Capital from memory, NOT SOURCED yet"
+lagos-central,Lagos Central,senatorial_district,,1999-01-01,year,,inec-lagos-central-senate-2019,"Start year from memory, NOT SOURCED yet. INEC's 2019 sheet codes it SD/069/LA"
+lagos-east,Lagos East,senatorial_district,,1999-01-01,year,,inec-lagos-east-senate-2019,"Start year from memory, NOT SOURCED yet. INEC's 2019 sheet codes it SD/071/LA"
+lagos-west,Lagos West,senatorial_district,,1999-01-01,year,,inec-lagos-west-senate-2019,"Start year from memory, NOT SOURCED yet. INEC's 2019 sheet codes it SD/072/LA"

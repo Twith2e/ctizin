@@ -13,15 +13,15 @@ type Postgres struct{ db *sql.DB }
 
 func NewPostgres(db *sql.DB) *Postgres { return &Postgres{db: db} }
 
-const electionSelect = `
+var electionSelect = `
 	SELECT e.id, e.slug, e.held_on, e.cycle, e.kind, e.status,
 	       e.registered, e.accredited, e.valid_votes, e.rejected_votes,
-	       o.slug, o.name, ot.slug, ot.name, ot.level, g.slug, g.name, g.kind,
+	       o.slug, o.name, ot.slug, ot.name, ot.level, ` + database.PlaceColumns + `,
 	       COALESCE(rs.status, 'unverified')
 	FROM elections e
 	JOIN offices o ON o.id = e.office_id
 	JOIN office_types ot ON ot.id = o.office_type_id
-	JOIN geo_units g ON g.id = o.geo_unit_id
+` + database.PlaceJoin + `
 	LEFT JOIN record_status rs ON rs.record_type = 'election' AND rs.record_id = e.id
 	WHERE e.published`
 

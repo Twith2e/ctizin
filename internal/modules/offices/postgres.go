@@ -17,10 +17,9 @@ func (r *Postgres) FindBySlug(ctx context.Context, slug string) (*domain.Office,
 	var desc sql.NullString
 	err := r.db.QueryRowContext(ctx, `
 		SELECT o.slug, o.name, ot.slug, ot.name, ot.level, ot.description,
-		       g.slug, g.name, g.kind
+		       `+database.PlaceColumns+`
 		FROM offices o
-		JOIN office_types ot ON ot.id = o.office_type_id
-		JOIN geo_units g ON g.id = o.geo_unit_id
+		JOIN office_types ot ON ot.id = o.office_type_id`+database.PlaceJoin+`
 		WHERE o.slug = $1`, slug).
 		Scan(&o.Slug, &o.Name, &o.Type.Slug, &o.Type.Name, &o.Type.Level, &desc,
 			&o.Place.Slug, &o.Place.Name, &o.Place.Kind)
@@ -34,11 +33,10 @@ func (r *Postgres) FindBySlug(ctx context.Context, slug string) (*domain.Office,
 // List returns every office, federal first and then by place name.
 func (r *Postgres) List(ctx context.Context) ([]domain.Office, error) {
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT o.slug, o.name, ot.slug, ot.name, ot.level, g.slug, g.name, g.kind
+		SELECT o.slug, o.name, ot.slug, ot.name, ot.level, `+database.PlaceColumns+`
 		FROM offices o
-		JOIN office_types ot ON ot.id = o.office_type_id
-		JOIN geo_units g ON g.id = o.geo_unit_id
-		ORDER BY (ot.level = 'federal') DESC, g.name, o.name`)
+		JOIN office_types ot ON ot.id = o.office_type_id`+database.PlaceJoin+`
+		ORDER BY (ot.level = 'federal') DESC, COALESCE(ps.name, g.name), o.name`)
 	if err != nil {
 		return nil, err
 	}
