@@ -83,7 +83,7 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - Not on the Archive (HTML error pages): Cross River, Kebbi, Osun (not a 2019 poll), Taraba. Cross River, Kebbi and Taraba still need 2019 from news sources. Kogi and Bayelsa (November 2019) and the other off-cycle states have no INEC form here.
 - Enugu: the form's second-highest row (APC, 10,423) has no candidate name, so only the winner is entered.
 - Zamfara: the form is headed Post-Supreme Court Decision. Matawalle (PDP) is entered as won_by_court; the APC candidate's votes are marked wasted, so Bala Bello Maru (Accord) is entered as runner-up.
-- Imo: the form declares Ihedioha (PDP) elected. The later Supreme Court reversal in Uzodinma's favour is from memory and not sourced, so it is not entered. Uzodinma (APC) is on the form with 96,458.
+- Imo: the form declares Ihedioha (PDP) elected; the Supreme Court reversal is now sourced, see the Imo section below.
 - Adamawa's form is headed Supplementary Election, March 28, 2019; Rivers' form is dated April 02, 2019 and has no APC candidate. The 9 March poll date for all states is not read from the forms.
 - Who is who: INEC prints several names oddly (Adamawa "Umaru Ahmadu" for Fintiri, Borno "Baba Gana Umara" for Zulum, Nasarawa "Audu Alhaji Sule"). The matches are from memory; each is noted on the person row to confirm.
 - State creation dates and capitals for the 24 new states are from memory, NOT SOURCED yet.
@@ -106,8 +106,17 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - 52 terms entered: 26 for 29 May 2019 and 26 for 29 May 2023, for every state with 2019 or 2023 data except Lagos and Ogun (done earlier) and Imo.
 - 2019 sources: Daily Trust (lists all 29 states sworn in on 29 May 2019, names only eight governors) and Channels (29 took the oath that Wednesday, 17 states captioned). The person for most states is the winner INEC declared on its EC8E form, so the link from person to swearing-in is an inference. Business Day's roundup (Sanwo-olu, Ihedioha, Babagana, 26 others) returned 403 and was not read.
 - 2023 sources: Channels names all 28 governors and the oath date. ThisDay names 16 of them (not Adamawa, Benue, Cross River, Jigawa, Kano, Kebbi, Kwara, Nasarawa, Niger, Sokoto, Yobe or Zamfara), so those 2023 terms are single-publisher (unverified) and the rest corroborated. ThisDay prints Umo Eno as 'Bassey Eno'.
-- Imo has no terms. Ihedioha was declared winner in 2019 and the Supreme Court reversed it in January 2020 (from memory, not sourced); a term for him with no end date would be wrong. Needs a source for the ruling, Uzodinma's oath and his November 2023 re-election.
+- Imo: done later on 2026-12-24, see the Imo section below.
 - Cross River, Kebbi and Taraba 2019 terms have no candidacy (their 2019 elections are not entered); the governors (Ayade, Bagudu, Ishaku) are named by Daily Trust only and their party is not entered.
 - Adamawa's 2023 term has no linked candidacy: the 2023 election is not entered.
 - All 2019 terms end on 29 May 2023 as 'term_completed'. I did not check each state for a governor who left early between 2019 and 2023.
 - Terms before 29 May 2019 are not entered for any new state.
+
+## Imo (2026-12-24)
+
+- Entered: the Supreme Court ruling (court_rulings), Ihedioha as won_overturned, Uzodimma as won_by_court on his 96,458 from INEC's form, the November 2023 election (Uzodimma 540,308, Anyanwu 71,503), and three terms: Ihedioha 29 May 2019 to 15 January 2020, Uzodimma from 15 January 2020 and from 15 January 2024.
+- The judgment date (14 January 2020) is inferred: Channels says the oath came one day after it, ThisDay says 'barely 24 hours'; neither prints the date. Vanguard and Guardian refused automated access (403), so their ruling reports were not read.
+- The pages disagree on where Uzodimma took the oath in 2020 (Government House or Hero's Square) and the time. The oath date is Channels' 'Updated January 15, 2020' and ThisDay's URL, not a printed calendar date.
+- The 2023 LP candidate's name: ICIR prints 'Anthony Nnaji' in one place and Achonu in another; ThisDay prints Athan Achonu. Third place is not entered.
+- Not read: the reason the court gave (that results from 388 polling units were wrongly excluded appears only in a search summary), the Supreme Court's March 2020 refusal to review, and the August 2024 appeals on the 2023 result.
+- The 2023 poll year is inferred from the 12 November 2023 article dates.

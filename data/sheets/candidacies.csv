@@ -78,7 +78,7 @@ ebonyi-gov-2019-sunday-ogbuoji,ebonyi-gov-2019,sunday-ogbuoji,apc,,on_ballot,817
 enugu-gov-2019-ifeanyi-ugwuanyi,enugu-gov-2019,ifeanyi-ugwuanyi,pdp,,on_ballot,449935,won,inec-enugu-gov-2019,,,
 gombe-gov-2019-inuwa-yahaya,gombe-gov-2019,inuwa-yahaya,apc,,on_ballot,364179,won,inec-gombe-gov-2019,,,
 gombe-gov-2019-usman-nafada,gombe-gov-2019,usman-nafada,pdp,,on_ballot,222868,lost,inec-gombe-gov-2019,,,
-imo-gov-2019-emeka-ihedioha,imo-gov-2019,emeka-ihedioha,pdp,,on_ballot,273404,won,inec-imo-gov-2019,,,
+imo-gov-2019-emeka-ihedioha,imo-gov-2019,emeka-ihedioha,pdp,,on_ballot,273404,won_overturned,inec-imo-gov-2019;channels-uzodinma-oath-2020;thisday-uzodinma-oath-2020,,,"INEC's form declares him elected. The Supreme Court nullified his election and declared Uzodimma the winner (Channels, ThisDay)"
 imo-gov-2019-uche-nwosu,imo-gov-2019,uche-nwosu,aa,,on_ballot,190364,lost,inec-imo-gov-2019,,,
 jigawa-gov-2019-badaru-abubakar,jigawa-gov-2019,badaru-abubakar,apc,,on_ballot,810933,won,inec-jigawa-gov-2019,,,
 jigawa-gov-2019-aminu-ringim,jigawa-gov-2019,aminu-ringim,pdp,,on_ballot,288356,lost,inec-jigawa-gov-2019,,,
@@ -155,3 +155,6 @@ yobe-gov-2023-mai-mala-buni,yobe-gov-2023,mai-mala-buni,apc,,on_ballot,317113,wo
 yobe-gov-2023-sharif-abdullahi,yobe-gov-2023,sharif-abdullahi,pdp,,on_ballot,,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
 zamfara-gov-2023-dauda-lawal,zamfara-gov-2023,dauda-lawal,pdp,,on_ballot,377726,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
 zamfara-gov-2023-bello-matawalle,zamfara-gov-2023,bello-matawalle,apc,,on_ballot,311976,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+imo-gov-2019-uzodimma,imo-gov-2019,hope-uzodimma,apc,,on_ballot,96458,won_by_court,inec-imo-gov-2019;channels-uzodinma-oath-2020;thisday-uzodinma-oath-2020,,,"96,458 is his total on INEC's form. The Supreme Court declared him the winner of this election"
+imo-gov-2023-uzodimma,imo-gov-2023,hope-uzodimma,apc,,on_ballot,540308,won,icir-imo-gov-2023;thisday-imo-gov-2023,,,
+imo-gov-2023-anyanwu,imo-gov-2023,samuel-anyanwu,pdp,,on_ballot,71503,lost,icir-imo-gov-2023;thisday-imo-gov-2023,,,
