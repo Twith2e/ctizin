@@ -1,6 +1,6 @@
 key,election,person,party,running_mate,ballot_status,votes,outcome,sources,contradicted_by,resolution,notes
-lagos-gov-2023-sanwo-olu,lagos-gov-2023,babajide-sanwo-olu,apc,kadri-obafemi-hamzat,on_ballot,762134,won,channels-2023-lagos;von-2023-lagos;wiki-2023-lagos,,,Running mate from Wikipedia only
-lagos-gov-2023-rhodes-vivour,lagos-gov-2023,gbadebo-rhodes-vivour,lp,abiodun-oyefusi,on_ballot,312329,lost,channels-2023-lagos;von-2023-lagos;wiki-2023-lagos,,,Running mate from Wikipedia only
+lagos-gov-2023-sanwo-olu,lagos-gov-2023,babajide-sanwo-olu,apc,kadri-obafemi-hamzat,on_ballot,762134,won,channels-2023-lagos;von-2023-lagos;wiki-2023-lagos;legit-gov-2023-breakdown;thisday-gov-2023,,,Running mate from Wikipedia only
+lagos-gov-2023-rhodes-vivour,lagos-gov-2023,gbadebo-rhodes-vivour,lp,abiodun-oyefusi,on_ballot,312329,lost,channels-2023-lagos;von-2023-lagos;wiki-2023-lagos;legit-gov-2023-breakdown;thisday-gov-2023,,,Running mate from Wikipedia only
 lagos-gov-2023-adediran,lagos-gov-2023,abdul-azeez-adediran,pdp,funke-akindele,on_ballot,62449,lost,channels-2023-lagos;von-2023-lagos;wiki-2023-lagos,,,"BusinessDay prints 62,499. Running mate from Wikipedia only"
 lagos-gov-2027-otitoloju-sowore,lagos-gov-2027,otitoloju-sowore,accord,chinyere-akabueze,on_ballot,,pending,inec-2027-lagos-gov-list,,,
 lagos-gov-2027-kamarudeen-salawu,lagos-gov-2027,kamarudeen-salawu,aa,ganiu-ismail-samuel,on_ballot,,pending,inec-2027-lagos-gov-list,,,
@@ -57,8 +57,8 @@ ogun-gov-2015-amosun,ogun-gov-2015,ibikunle-amosun,apc,,on_ballot,306988,won,cha
 ogun-gov-2015-isiaka,ogun-gov-2015,gboyega-isiaka,pdp,,on_ballot,201440,lost,channels-ogun-gov-2015,,,
 ogun-gov-2019-abiodun,ogun-gov-2019,dapo-abiodun,apc,,on_ballot,241670,won,channels-ogun-gov-2019;inec-ogun-gov-2019,,,
 ogun-gov-2019-akinlade,ogun-gov-2019,adekunle-akinlade,apm,,on_ballot,222153,lost,channels-ogun-gov-2019;inec-ogun-gov-2019,,,
-ogun-gov-2023-abiodun,ogun-gov-2023,dapo-abiodun,apc,,on_ballot,276298,won,channels-ogun-gov-2023,,,
-ogun-gov-2023-adebutu,ogun-gov-2023,ladi-adebutu,pdp,,on_ballot,262383,lost,channels-ogun-gov-2023,,,
+ogun-gov-2023-abiodun,ogun-gov-2023,dapo-abiodun,apc,,on_ballot,276298,won,channels-ogun-gov-2023;legit-gov-2023-breakdown;thisday-gov-2023,,,
+ogun-gov-2023-adebutu,ogun-gov-2023,ladi-adebutu,pdp,,on_ballot,262383,lost,channels-ogun-gov-2023;legit-gov-2023-breakdown;thisday-gov-2023,,,
 abia-gov-2019-okezie-ikpeazu,abia-gov-2019,okezie-ikpeazu,pdp,,on_ballot,261127,won,inec-abia-gov-2019,,,
 abia-gov-2019-uchechukwu-ogah,abia-gov-2019,uchechukwu-ogah,apc,,on_ballot,99574,lost,inec-abia-gov-2019,,,
 adamawa-gov-2019-ahmadu-fintiri,adamawa-gov-2019,ahmadu-fintiri,pdp,,on_ballot,376552,won,inec-adamawa-gov-2019,,,
@@ -106,3 +106,52 @@ zamfara-gov-2019-bello-matawalle,zamfara-gov-2019,bello-matawalle,pdp,,on_ballot
 zamfara-gov-2019-bala-bello-maru,zamfara-gov-2019,bala-bello-maru,accord,,on_ballot,43691,lost,inec-zamfara-gov-2019,,,
 rivers-gov-2019-nyesom-wike,rivers-gov-2019,nyesom-wike,pdp,,on_ballot,886264,won,inec-rivers-gov-2019,,,
 rivers-gov-2019-awara-biokpomabo,rivers-gov-2019,awara-biokpomabo,aac,,on_ballot,173859,lost,inec-rivers-gov-2019,,,
+abia-gov-2023-alex-otti,abia-gov-2023,alex-otti,lp,,on_ballot,175467,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+abia-gov-2023-okey-ahiwe,abia-gov-2023,okey-ahiwe,pdp,,on_ballot,88529,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+akwa-ibom-gov-2023-umo-eno,akwa-ibom-gov-2023,umo-eno,pdp,,on_ballot,354348,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+akwa-ibom-gov-2023-bassey-akpan,akwa-ibom-gov-2023,bassey-akpan,ypp,,on_ballot,136262,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+bauchi-gov-2023-bala-mohammed,bauchi-gov-2023,bala-mohammed,pdp,,on_ballot,525280,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+bauchi-gov-2023-sadique-abubakar,bauchi-gov-2023,sadique-abubakar,apc,,on_ballot,432272,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+benue-gov-2023-hyacinth-alia,benue-gov-2023,hyacinth-alia,apc,,on_ballot,473933,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+benue-gov-2023-titus-uba,benue-gov-2023,titus-uba,pdp,,on_ballot,223913,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+borno-gov-2023-babagana-zulum,borno-gov-2023,babagana-zulum,apc,,on_ballot,545542,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+borno-gov-2023-mohammed-ali-jajari,borno-gov-2023,mohammed-ali-jajari,pdp,,on_ballot,82147,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+cross-river-gov-2023-bassey-otu,cross-river-gov-2023,bassey-otu,apc,,on_ballot,258619,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+cross-river-gov-2023-sandy-onor,cross-river-gov-2023,sandy-onor,pdp,,on_ballot,179636,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+delta-gov-2023-sheriff-oborevwori,delta-gov-2023,sheriff-oborevwori,pdp,,on_ballot,360234,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+delta-gov-2023-ovie-omo-agege,delta-gov-2023,ovie-omo-agege,apc,,on_ballot,240229,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+ebonyi-gov-2023-francis-nwifuru,ebonyi-gov-2023,francis-nwifuru,apc,,on_ballot,199131,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+ebonyi-gov-2023-ifeanyi-odii,ebonyi-gov-2023,ifeanyi-odii,pdp,,on_ballot,80191,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+enugu-gov-2023-peter-mbah,enugu-gov-2023,peter-mbah,pdp,,on_ballot,160895,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+enugu-gov-2023-chijioke-edeoga,enugu-gov-2023,chijioke-edeoga,lp,,on_ballot,157552,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+gombe-gov-2023-inuwa-yahaya,gombe-gov-2023,inuwa-yahaya,apc,,on_ballot,342821,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+gombe-gov-2023-jibrin-barde,gombe-gov-2023,jibrin-barde,pdp,,on_ballot,233131,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+jigawa-gov-2023-umar-namadi,jigawa-gov-2023,umar-namadi,apc,,on_ballot,618449,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+jigawa-gov-2023-mustapha-lamido,jigawa-gov-2023,mustapha-lamido,pdp,,on_ballot,368726,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+kaduna-gov-2023-uba-sani,kaduna-gov-2023,uba-sani,apc,,on_ballot,730002,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+kaduna-gov-2023-isa-ashiru,kaduna-gov-2023,isa-ashiru,pdp,,on_ballot,719196,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+kano-gov-2023-abba-kabir-yusuf,kano-gov-2023,abba-kabir-yusuf,nnpp,,on_ballot,1019602,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+kano-gov-2023-nasir-gawuna,kano-gov-2023,nasir-gawuna,apc,,on_ballot,890705,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+katsina-gov-2023-dikko-radda,katsina-gov-2023,dikko-radda,apc,,on_ballot,859892,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+katsina-gov-2023-garba-lado,katsina-gov-2023,garba-lado,pdp,,on_ballot,486620,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+kebbi-gov-2023-nasir-idris,kebbi-gov-2023,nasir-idris,apc,,on_ballot,409225,won,thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+kebbi-gov-2023-aminu-bande,kebbi-gov-2023,aminu-bande,pdp,,on_ballot,360940,lost,thisday-gov-2023;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+kwara-gov-2023-abdulrahman-abdulrazaq,kwara-gov-2023,abdulrahman-abdulrazaq,apc,,on_ballot,273424,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+kwara-gov-2023-shuaib-yaman-abdullahi,kwara-gov-2023,shuaib-yaman-abdullahi,pdp,,on_ballot,155490,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+nasarawa-gov-2023-abdullahi-sule,nasarawa-gov-2023,abdullahi-sule,apc,,on_ballot,347209,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+nasarawa-gov-2023-david-ombugadu,nasarawa-gov-2023,david-ombugadu,pdp,,on_ballot,283016,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+niger-gov-2023-mohammed-umar-bago,niger-gov-2023,mohammed-umar-bago,apc,,on_ballot,469896,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+niger-gov-2023-isah-liman-kantigi,niger-gov-2023,isah-liman-kantigi,pdp,,on_ballot,387476,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+oyo-gov-2023-seyi-makinde,oyo-gov-2023,seyi-makinde,pdp,,on_ballot,563756,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+oyo-gov-2023-teslim-folarin,oyo-gov-2023,teslim-folarin,apc,,on_ballot,256685,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+plateau-gov-2023-caleb-mutfwang,plateau-gov-2023,caleb-mutfwang,pdp,,on_ballot,525299,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+plateau-gov-2023-nentawe-yilwatda,plateau-gov-2023,nentawe-yilwatda,apc,,on_ballot,481370,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+rivers-gov-2023-siminalayi-fubara,rivers-gov-2023,siminalayi-fubara,pdp,,on_ballot,302614,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+rivers-gov-2023-tonye-cole,rivers-gov-2023,tonye-cole,apc,,on_ballot,95274,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+sokoto-gov-2023-ahmed-aliyu,sokoto-gov-2023,ahmed-aliyu,apc,,on_ballot,453661,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+sokoto-gov-2023-saidu-umar,sokoto-gov-2023,saidu-umar,pdp,,on_ballot,404632,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+taraba-gov-2023-kefas-agbu,taraba-gov-2023,kefas-agbu,pdp,,on_ballot,257926,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+yobe-gov-2023-mai-mala-buni,yobe-gov-2023,mai-mala-buni,apc,,on_ballot,317113,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+yobe-gov-2023-sharif-abdullahi,yobe-gov-2023,sharif-abdullahi,pdp,,on_ballot,,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names
+zamfara-gov-2023-dauda-lawal,zamfara-gov-2023,dauda-lawal,pdp,,on_ballot,377726,won,legit-gov-2023-breakdown;thisday-gov-2023;blueprint-gov-2023;wiki-2023-gov,,,
+zamfara-gov-2023-bello-matawalle,zamfara-gov-2023,bello-matawalle,apc,,on_ballot,311976,lost,legit-gov-2023-breakdown;wiki-2023-gov,,,Name from Wikipedia only: the news pages give party and votes but no runner-up names

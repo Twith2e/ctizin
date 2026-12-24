@@ -88,3 +88,15 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - Who is who: INEC prints several names oddly (Adamawa "Umaru Ahmadu" for Fintiri, Borno "Baba Gana Umara" for Zulum, Nasarawa "Audu Alhaji Sule"). The matches are from memory; each is noted on the person row to confirm.
 - State creation dates and capitals for the 24 new states are from memory, NOT SOURCED yet.
 - No terms entered for these states yet, so their office pages show no holders. Terms come next, with 2023.
+
+## 2023 governorships, other states (news roundups, 2026-12-24)
+
+- 25 states entered for 18 March 2023 from three roundups: Legit.ng (party and votes for 26 states, no names), ThisDay (winner names and unlabelled figures) and Blueprint (winner names, no votes). Wikipedia supplies the runner-up names. Every election shows corroborated; winners' candidacies too. Runner-up candidacies are unverified: no news page names them.
+- Adamawa is not entered. Neither Legit nor ThisDay has a figure for it (inconclusive on 18 March, Blueprint). Wikipedia gives Fintiri (PDP) 430,861 and Aishatu Dahiru Ahmed (APC) 398,788, unsourced beyond that. It also needs the disputed April declaration looked at.
+- Kebbi was also declared inconclusive after 18 March (Blueprint, Wikipedia). Only the final figures are entered; the date of the later declaration is not read.
+- Disagreements between roundups, resolved in each election's note: Delta winner 360,234 (Legit, Wikipedia) or 350,234 (ThisDay); Nasarawa runner-up 283,016 or 286,209; Bauchi runner-up 432,272 or 432,275; Borno winner 545,542 or 545,543; Plateau runner-up 481,370 or 481,400. Yobe's runner-up votes (104,259 or 124,259) are left blank.
+- Taraba runner-up not entered: Legit says NNPP, Wikipedia says Emmanuel Bwacha (APC).
+- Akwa Ibom runner-up total is Wikipedia's 136,262 because Legit misprints it.
+- Cross River, Kebbi and Taraba now have geo units and offices (dates and capitals from memory, NOT SOURCED).
+- Off-cycle 2023 (Bayelsa, Imo and Kogi, 11 November 2023): not entered; only Wikipedia was read.
+- No terms yet for any of these states.
