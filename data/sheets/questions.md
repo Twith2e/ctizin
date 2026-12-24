@@ -120,3 +120,20 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - The 2023 LP candidate's name: ICIR prints 'Anthony Nnaji' in one place and Achonu in another; ThisDay prints Athan Achonu. Third place is not entered.
 - Not read: the reason the court gave (that results from 388 polling units were wrongly excluded appears only in a search summary), the Supreme Court's March 2020 refusal to review, and the August 2024 appeals on the 2023 result.
 - The 2023 poll year is inferred from the 12 November 2023 article dates.
+
+## Plan, agreed 2026-12-24 (governors, current era)
+
+1. Off-cycle states, in two batches: Anambra, Edo, Ondo and Ekiti first; then Bayelsa, Kogi and Osun. Each needs a geo unit, an office, every election since the 2019 swearing-in (own dates: Anambra 2021 and 2025, Edo 2020 and 2024, Ondo 2020 and 2024, Ekiti 2022, Bayelsa 2019 and 2023, Kogi 2019 and 2023, Osun 2022, plus the Ekiti 2018 and Osun 2018 winners who were in office in May 2019), and terms.
+2. Then a court pass over every 2019 and 2023 governorship: petition tribunal and Supreme Court outcomes, one ruling row per decision, outcome set to won_overturned or won_by_court where it changed. Zamfara 2019 (Supreme Court order) has no ruling row yet. Kano 2023 and others are known from memory only.
+3. Then Adamawa 2023 and Cross River, Kebbi and Taraba 2019.
+4. Then second sources for the single-source entries.
+
+## Off-cycle batch 1: Anambra, Edo, Ondo, Ekiti (2026-12-24)
+
+- Entered: Anambra 2021 and 2025, Edo 2020 and 2024, Ondo 2020 and 2024, Ekiti 2022 (winner and runner-up, from two or three news pages each; all corroborated), plus terms from each governor's sourced oath: Soludo (2022, 2026), Obaseki (2020), Okpebholo (2024), Akeredolu (2021), Aiyedatiwa (2023, 2025), Oyebanji (2022). New party APGA. Geo units and offices for the four states (dates and capitals from memory).
+- Gaps before the first sourced term: the governors in office on 29 May 2019 are not entered (Obiano, Anambra, until 17 March 2022; Obaseki's first term, Edo, until 12 November 2020; Akeredolu's first term, Ondo, until 24 February 2021; Fayemi, Ekiti, until 16 October 2022). The holder lookup returns not found for those periods. Ekiti 2018 and the Edo 2016, Ondo 2016, Anambra 2017 and 2013 elections are not entered.
+- Edo 2020: neither page prints Ize-Iyamu's party or the poll date. APC is from memory and a search summary that was not read; 19 September is inferred from 'Saturday' and the 20 September dates.
+- Ondo: Aiyedatiwa's acting period from 13 December 2023 (ThisDay) is not entered. The 27 December 2023 oath date is ThisDay's URL; no page read prints the date of Akeredolu's death. Legit prints the Ondo 2024 poll as 19 November; ThisDay quotes 16 November.
+- Anambra 2025: ThisDay's table has no candidate names; names come from the ICIR and Legit, which spell the runner-up's first name three ways (Nicholas, Akachukwu, Nkachukwu). Part of the ICIR page was not read verbatim.
+- Court pass still to do for all seven (Edo 2024, Ondo 2024 and Anambra 2025 results were challenged; Ondo's tribunal and Court of Appeal are only in a search summary).
+- Batch 2 still to do: Bayelsa, Kogi, Osun.
