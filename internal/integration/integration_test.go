@@ -393,7 +393,8 @@ func TestSearch(t *testing.T) {
 	if r := find("lagos 2019"); len(r.Elections) != 1 || r.Elections[0].Slug != "lagos-gov-2019" {
 		t.Errorf("search \"lagos 2019\" = %+v, want only lagos-gov-2019", r.Elections)
 	}
-	// Every state has a governor office, so a bare "governor" finds them all.
+	// Search returns at most Limit hits, so a bare "governor" lists only the first few
+	// states alphabetically: look for the state by name.
 	hasOffice := func(r domain.SearchResults, slug string) bool {
 		for _, o := range r.Offices {
 			if o.Slug == slug {
@@ -402,8 +403,8 @@ func TestSearch(t *testing.T) {
 		}
 		return false
 	}
-	if r := find("governor"); !hasOffice(r, office) {
-		t.Errorf("search \"governor\" offices = %+v, want to include %s", r.Offices, office)
+	if r := find("governor lagos"); !hasOffice(r, office) {
+		t.Errorf("search \"governor lagos\" offices = %+v, want to include %s", r.Offices, office)
 	}
 	if r := find("ogun 2019"); len(r.Elections) != 1 || r.Elections[0].Slug != "ogun-gov-2019" {
 		t.Errorf("search \"ogun 2019\" = %+v, want only ogun-gov-2019", r.Elections)

@@ -2,3 +2,27 @@ key,office_type,geo_unit,name
 governor-lagos,governor,lagos,Governor of Lagos State
 president-nigeria,president,nigeria,President of Nigeria
 governor-ogun,governor,ogun,Governor of Ogun State
+governor-abia,governor,abia,Governor of Abia State
+governor-adamawa,governor,adamawa,Governor of Adamawa State
+governor-akwa-ibom,governor,akwa-ibom,Governor of Akwa Ibom State
+governor-bauchi,governor,bauchi,Governor of Bauchi State
+governor-benue,governor,benue,Governor of Benue State
+governor-borno,governor,borno,Governor of Borno State
+governor-delta,governor,delta,Governor of Delta State
+governor-ebonyi,governor,ebonyi,Governor of Ebonyi State
+governor-enugu,governor,enugu,Governor of Enugu State
+governor-gombe,governor,gombe,Governor of Gombe State
+governor-imo,governor,imo,Governor of Imo State
+governor-jigawa,governor,jigawa,Governor of Jigawa State
+governor-kaduna,governor,kaduna,Governor of Kaduna State
+governor-kano,governor,kano,Governor of Kano State
+governor-katsina,governor,katsina,Governor of Katsina State
+governor-kwara,governor,kwara,Governor of Kwara State
+governor-nasarawa,governor,nasarawa,Governor of Nasarawa State
+governor-niger,governor,niger,Governor of Niger State
+governor-oyo,governor,oyo,Governor of Oyo State
+governor-plateau,governor,plateau,Governor of Plateau State
+governor-sokoto,governor,sokoto,Governor of Sokoto State
+governor-yobe,governor,yobe,Governor of Yobe State
+governor-zamfara,governor,zamfara,Governor of Zamfara State
+governor-rivers,governor,rivers,Governor of Rivers State

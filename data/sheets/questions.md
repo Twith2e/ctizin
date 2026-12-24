@@ -76,3 +76,15 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - The 2027 dates now come from INEC's own calendar (presidential 16 Jan 2027, governorship 6 Feb 2027).
 - INEC's 2019 report (inec-report-2019) lists 84,004,084 registered voters. IFES said 82,344,107; the presidential 2019 row now uses INEC's figure. The report gives candidate votes for the presidential race but no national valid or rejected totals, and for governorships only the winning party per state (no names, no votes). It confirms APC won Lagos and Ogun in 2019.
 - INEC's per-state 2019 governorship result forms (EC8E, about 300 KB each) are gone from inecnigeria.org but the Internet Archive has copies of most states at web.archive.org/web/2id_/https://inecnigeria.org/wp-content/uploads/2019/10/<STATE>.pdf. Checked by size only: 404 in the archive for Cross River and Kebbi; Niger onwards not checked. Only OGUN is downloaded and entered so far. The form lists candidate names, parties and votes but no registered, valid or rejected totals.
+
+## 2019 governorships, other states (INEC forms, 2026-12-24)
+
+- 24 states entered (winner and runner-up) from INEC's EC8E forms via the Internet Archive; Lagos and Ogun already had other sources and now also cite their forms. Every 2019 election here is verified, but each rests on one form plus the INEC report, which gives only the winning party.
+- Not on the Archive (HTML error pages): Cross River, Kebbi, Osun (not a 2019 poll), Taraba. Cross River, Kebbi and Taraba still need 2019 from news sources. Kogi and Bayelsa (November 2019) and the other off-cycle states have no INEC form here.
+- Enugu: the form's second-highest row (APC, 10,423) has no candidate name, so only the winner is entered.
+- Zamfara: the form is headed Post-Supreme Court Decision. Matawalle (PDP) is entered as won_by_court; the APC candidate's votes are marked wasted, so Bala Bello Maru (Accord) is entered as runner-up.
+- Imo: the form declares Ihedioha (PDP) elected. The later Supreme Court reversal in Uzodinma's favour is from memory and not sourced, so it is not entered. Uzodinma (APC) is on the form with 96,458.
+- Adamawa's form is headed Supplementary Election, March 28, 2019; Rivers' form is dated April 02, 2019 and has no APC candidate. The 9 March poll date for all states is not read from the forms.
+- Who is who: INEC prints several names oddly (Adamawa "Umaru Ahmadu" for Fintiri, Borno "Baba Gana Umara" for Zulum, Nasarawa "Audu Alhaji Sule"). The matches are from memory; each is noted on the person row to confirm.
+- State creation dates and capitals for the 24 new states are from memory, NOT SOURCED yet.
+- No terms entered for these states yet, so their office pages show no holders. Terms come next, with 2023.
