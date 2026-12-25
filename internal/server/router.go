@@ -6,6 +6,7 @@ import (
 	"civora/internal/modules/elections"
 	"civora/internal/modules/offices"
 	"civora/internal/modules/people"
+	"civora/internal/modules/review"
 	"civora/internal/modules/search"
 	"context"
 	"database/sql"
@@ -38,6 +39,7 @@ func NewRouter(ctx context.Context, cfg *config.Config) (*gin.Engine, error) {
 	elections.NewHandler(elections.NewPostgres(db)).Register(v1)
 	people.NewHandler(people.NewPostgres(db)).Register(v1)
 	search.NewHandler(search.NewPostgres(db)).Register(v1)
+	review.NewHandler(review.NewPostgres(db)).Register(v1)
 
 	return r, nil
 }

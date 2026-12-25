@@ -17,6 +17,7 @@ import (
 	"civora/internal/modules/elections"
 	"civora/internal/modules/offices"
 	"civora/internal/modules/people"
+	"civora/internal/modules/review"
 	"civora/internal/modules/search"
 	"context"
 	"database/sql"
@@ -65,6 +66,7 @@ func TestMain(m *testing.M) {
 	elections.NewHandler(elections.NewPostgres(db)).Register(v1)
 	people.NewHandler(people.NewPostgres(db)).Register(v1)
 	search.NewHandler(search.NewPostgres(db)).Register(v1)
+	review.NewHandler(review.NewPostgres(db)).Register(v1)
 
 	code := m.Run()
 	db.Close()
@@ -667,4 +669,62 @@ func TestPhotoRulesAreEnforcedByTheDatabase(t *testing.T) {
 	inTx(t, func(tx *sql.Tx) {
 		mustExec(t, tx, ins, ok...)
 	})
+}
+
+// The review list is what a reader can help check, so it must agree with the
+// labels shown elsewhere and must never list a record that is already settled.
+func TestReviewListsWhatNeedsChecking(t *testing.T) {
+	var rv domain.Review
+	if code := get(t, "/review", &rv); code != 200 {
+		t.Fatalf("GET /review = %d", code)
+	}
+	published := map[string]string{
+		"term":         `SELECT count(*) FROM terms WHERE published`,
+		"election":     `SELECT count(*) FROM elections WHERE published`,
+		"candidacy":    `SELECT count(*) FROM candidacies WHERE published`,
+		"court_ruling": `SELECT count(*) FROM court_rulings cr JOIN elections e ON e.id = cr.election_id WHERE e.published`,
+	}
+	if len(rv.Counts) != len(published) {
+		t.Fatalf("counts cover %d kinds, want %d", len(rv.Counts), len(published))
+	}
+	unlisted := map[string]int{}
+	for _, c := range rv.Counts {
+		q, ok := published[c.Kind]
+		if !ok {
+			t.Fatalf("unexpected kind %q", c.Kind)
+		}
+		var n int
+		if err := testDB.QueryRow(q).Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		if got := c.Verified + c.Corroborated + c.Unverified + c.Disputed; got != n {
+			t.Errorf("%s: counts add up to %d, but %d are published", c.Kind, got, n)
+		}
+		unlisted[c.Kind] = c.Unverified + c.Disputed
+	}
+	listed := map[string]int{}
+	for _, it := range rv.Items {
+		listed[it.Kind]++
+		if it.Status != domain.StatusUnverified && it.Status != domain.StatusDisputed {
+			t.Errorf("%s %s is listed as %q", it.Kind, it.Slug, it.Status)
+		}
+		if it.Status == domain.StatusUnverified && it.Sources >= 2 {
+			t.Errorf("%s %s is unverified but has %d publishers", it.Kind, it.Slug, it.Sources)
+		}
+		if it.Target.Slug == "" || (it.Target.Kind != "person" && it.Target.Kind != "election") {
+			t.Errorf("%s %s has no page to open: %+v", it.Kind, it.Slug, it.Target)
+		}
+	}
+	for kind, n := range listed {
+		want := unlisted[kind]
+		if want > rv.Limit {
+			want = rv.Limit
+		}
+		if n != want {
+			t.Errorf("%s: %d listed, want %d", kind, n, want)
+		}
+	}
+	if listed["candidacy"] != 0 {
+		t.Errorf("candidacies are counted, not listed; got %d", listed["candidacy"])
+	}
 }
