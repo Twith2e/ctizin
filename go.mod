@@ -1,4 +1,4 @@
-module ctizin
+module civora
 
 go 1.27.3
 

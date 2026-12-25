@@ -1,7 +1,7 @@
 package people
 
 import (
-	"ctizin/internal/response"
+	"civora/internal/response"
 	"errors"
 	"log"
 

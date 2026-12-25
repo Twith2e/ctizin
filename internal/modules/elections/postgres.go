@@ -1,9 +1,9 @@
 package elections
 
 import (
+	"civora/internal/database"
+	"civora/internal/domain"
 	"context"
-	"ctizin/internal/database"
-	"ctizin/internal/domain"
 	"database/sql"
 	"errors"
 	"time"

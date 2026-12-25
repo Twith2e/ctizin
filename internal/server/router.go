@@ -1,13 +1,13 @@
 package server
 
 import (
+	"civora/internal/config"
+	"civora/internal/database"
+	"civora/internal/modules/elections"
+	"civora/internal/modules/offices"
+	"civora/internal/modules/people"
+	"civora/internal/modules/search"
 	"context"
-	"ctizin/internal/config"
-	"ctizin/internal/database"
-	"ctizin/internal/modules/elections"
-	"ctizin/internal/modules/offices"
-	"ctizin/internal/modules/people"
-	"ctizin/internal/modules/search"
 	"database/sql"
 	"fmt"
 	"log"

@@ -5,10 +5,10 @@
 package main
 
 import (
+	"civora/internal/config"
+	"civora/internal/database"
+	"civora/internal/importer"
 	"context"
-	"ctizin/internal/config"
-	"ctizin/internal/database"
-	"ctizin/internal/importer"
 	"errors"
 	"flag"
 	"fmt"

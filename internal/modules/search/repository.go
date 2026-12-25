@@ -1,8 +1,8 @@
 package search
 
 import (
+	"civora/internal/domain"
 	"context"
-	"ctizin/internal/domain"
 )
 
 // Limit is how many hits each group returns.

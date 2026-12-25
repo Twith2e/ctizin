@@ -1,8 +1,8 @@
 package server
 
 import (
+	"civora/internal/config"
 	"context"
-	"ctizin/internal/config"
 	"net/http"
 	"time"
 )

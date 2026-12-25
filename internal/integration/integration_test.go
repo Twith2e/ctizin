@@ -13,12 +13,12 @@
 package integration
 
 import (
+	"civora/internal/domain"
+	"civora/internal/modules/elections"
+	"civora/internal/modules/offices"
+	"civora/internal/modules/people"
+	"civora/internal/modules/search"
 	"context"
-	"ctizin/internal/domain"
-	"ctizin/internal/modules/elections"
-	"ctizin/internal/modules/offices"
-	"ctizin/internal/modules/people"
-	"ctizin/internal/modules/search"
 	"database/sql"
 	"encoding/json"
 	"errors"

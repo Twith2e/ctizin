@@ -1,7 +1,7 @@
 package database
 
 import (
-	"ctizin/internal/domain"
+	"civora/internal/domain"
 	"database/sql"
 )
 

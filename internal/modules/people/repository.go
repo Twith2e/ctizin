@@ -1,8 +1,8 @@
 package people
 
 import (
+	"civora/internal/domain"
 	"context"
-	"ctizin/internal/domain"
 	"errors"
 )
 

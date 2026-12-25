@@ -1,7 +1,7 @@
 package search
 
 import (
-	"ctizin/internal/response"
+	"civora/internal/response"
 	"log"
 	"strings"
 

@@ -1,8 +1,8 @@
 package elections
 
 import (
+	"civora/internal/domain"
 	"context"
-	"ctizin/internal/domain"
 	"errors"
 )
 

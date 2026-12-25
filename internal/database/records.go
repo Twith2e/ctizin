@@ -1,8 +1,8 @@
 package database
 
 import (
+	"civora/internal/domain"
 	"context"
-	"ctizin/internal/domain"
 	"database/sql"
 	"fmt"
 	"time"

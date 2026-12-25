@@ -1,7 +1,7 @@
 package offices
 
 import (
-	"ctizin/internal/response"
+	"civora/internal/response"
 	"errors"
 	"log"
 	"time"

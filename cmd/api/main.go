@@ -1,9 +1,9 @@
 package main
 
 import (
+	"civora/internal/config"
+	"civora/internal/server"
 	"context"
-	"ctizin/internal/config"
-	"ctizin/internal/server"
 	"fmt"
 	"log"
 	"net/http"

@@ -1,7 +1,7 @@
 package elections
 
 import (
-	"ctizin/internal/response"
+	"civora/internal/response"
 	"errors"
 	"log"
 	"strconv"
