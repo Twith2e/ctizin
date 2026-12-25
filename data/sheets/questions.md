@@ -187,3 +187,16 @@ No readable press source for the May 2003 oath. Several searches returned only W
 - Identity matches by name alone: Gbadebo Rhodes-Vivour (2019 PDP, 2023 LP governor candidate) and Idiat Oluranti Adebule (the former deputy governor). Abiodun Adetola Oyefusi is kept apart from abiodun-oyefusi.
 - Offices of a district report their state as their place (via the part_of link), so a senator sits beside their state's governor on the Offices page.
 - Still to do for the rest: 106 more districts for 2019 and 2023; the 2024 and 2025 Senate by-elections; the Senate presidents and presiding officers; deputy governors and the House of Representatives. INEC's 2019 sheets exist for every district on the same pattern, but only the Lagos three were downloaded.
+
+## Senators batch 1: 2019 results for Abia, Adamawa, Akwa Ibom, Anambra, Bayelsa (24 Dec 2026)
+
+Entered from INEC's declaration sheets (Internet Archive copies, read with pdftotext): 15 districts, 15 elections, 30 candidacies (winner and runner-up only), 28 new people, one match to an existing person. Parser: `gensen2.py` and `senparse.py` in the session scratchpad (not in the repo).
+
+- **No terms entered for these 15 districts.** The 2019 pilot gave every winner 11 June 2019 to 13 June 2023, but that was not checked for deaths, resignations, defections or court removals, and is already known to be wrong in places (for example Douye Diri left the Senate to become governor in 2020). A source for who actually sat is needed first, ideally a 9th Senate membership list plus the by-elections.
+- **Winners are the highest vote on INEC's sheet and are not checked against later tribunals or courts.** Anambra South (Ubah, YPP), Akwa Ibom North West (Ekpenyong beat Akpabio) and Adamawa North and Central are the ones to look at first.
+- **Abia South is a supplementary election of 9 March 2019.** The sheet gives only that round. The 23 February round is not entered, and the sheet has no ELECTED mark.
+- **Adamawa Central also has no ELECTED mark.** The winner is the highest vote.
+- **Names.** INEC prints the surname first, but not consistently: Uche Lilian Ekwunife and Patrick Ifeanyi Ubah are surname last and were set by hand. The rest take the first word as the surname, which may be wrong for ambiguous ones (Adamawa North's Ishaku Elisha Cliff, Anambra North's Chinedu Emmanuel Emeka, Bayelsa Central's Festus Daumiebi Sunday, Bayelsa East's Degi, and Adamawa Central's Dahiru Aishatu Ahmed). Each person's note records the printed form.
+- **Matches by name alone:** Douye Diri (Bayelsa Central winner) to the existing governor; Bassey Albert Akpan (Akwa Ibom North East winner, PDP) to the 2023 YPP governorship candidate of that name.
+- District start dates (1999) and the state links are from memory, as in the Lagos pilot.
+- Candidates beyond the top two are not entered.
