@@ -200,3 +200,19 @@ Entered from INEC's declaration sheets (Internet Archive copies, read with pdfto
 - **Matches by name alone:** Douye Diri (Bayelsa Central winner) to the existing governor; Bassey Albert Akpan (Akwa Ibom North East winner, PDP) to the 2023 YPP governorship candidate of that name.
 - District start dates (1999) and the state links are from memory, as in the Lagos pilot.
 - Candidates beyond the top two are not entered.
+
+## Senators: who sat in the 9th Senate (25 Dec 2026)
+
+Wikipedia's "Nigerian senators of the 9th National Assembly" (a reference work, read in full) lists the end-of-term holder for all 109 seats and a 38-row log of changes. It is used only as an index of which seats changed, never as a source. The PLAC "List of the Elected Senators for the 9th Assembly" (14 March 2019) is only a link to a PDF (`placng.org/i/wp-content/uploads/2019/12/ELECTED-SENATORS-FOR-THE-9TH-ASSEMBLY-1.pdf`, not downloaded) and lists who was elected, not who sat. nass.gov.ng has no roster that could be found.
+
+Decision: enter terms only where a non-reference page confirms them. Entered: Cleopas (Bayelsa Central) and Dickson (Bayelsa West), from 15 December 2020, corroborated by Channels, Ripples and The Tide. Also entered: the Akwa Ibom North West Court of Appeal ruling of 9 November 2019.
+
+- Terms for the 13 other batch-1 senators are NOT entered. Wikipedia's log shows no change for them, but no non-reference source confirms they sat from 11 June 2019 to 13 June 2023.
+- Who vacated Bayelsa Central and Bayelsa West, and when, is not confirmed by any page read. Douye Diri's Senate term and Lawrence Ewhrudjakpo's are not entered.
+- Both Bayelsa seats' 2020 by-elections are not entered (only the date, 5 December, from The Tide).
+- Akwa Ibom North West: the rerun's date, and whether Ekpenyong kept sitting from 9 November 2019 to the rerun, are not established. Wikipedia's log has him out from 9 November 2019 to 30 January 2020, with no readable source. Guardian and TheCable returned 403.
+- Ekpenyong's term is not entered. The Court of Appeal's scope: Blueprint says the whole district, Channels and PointBlank say Essien Udim only. Blueprint is not used.
+- The nass.gov.ng profile of Dickson gives 11 March 2020 as the start of his Bayelsa West seat. That does not fit 15 December 2020 and is not used.
+- Who administered the 15 December 2020 oath: Channels and Ripples say Lawan, The Tide says the Clerk. The date is the same.
+- Moses Cleopas: the news pages print Cleopas Moses. Wikipedia's article is titled Moses Cleopas. The name order is unconfirmed.
+- Party switches in Wikipedia's log (Abbo, Oduah, Abaribe and others) are not entered.
