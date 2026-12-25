@@ -38,8 +38,8 @@ jobs:
           if [ -z "$DB_CONN_STR" ]; then
             echo "Add the repository secret PRODUCTION_DB_CONN_STR (the Neon connection string)."; exit 1
           fi
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Install goose
