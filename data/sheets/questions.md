@@ -257,3 +257,15 @@ Same method as batch 1 (pages read in full by a fetch agent; no search-summary f
 - **Gombe:** the Supreme Court retrial order (Channels, 27 Oct 2015) has no ruling date printed and is not entered.
 - **Matches by name alone:** Mohammed Abubakar (Bauchi) to Mohammed Abdullahi Abubakar; Inuwa Yahaya, Badaru Abubakar, Aminu Ringim, Aminu Masari, Abubakar Sani Bello, Umar Nasko and Atiku Bagudu to existing people.
 - **Still to do for 2015:** Borno; extra court rulings (Plateau, Yobe 2017, Benue, Delta, Imo, Gombe); the 2015 candidates beyond the top two everywhere; the off-cycle states' terms.
+
+## Governors 2011 batch 1: Abia, Akwa Ibom, Benue, Borno, Ebonyi, Enugu, Gombe, Kebbi, Katsina, Jigawa, Kwara, Nasarawa, Imo (26 Dec 2026)
+
+13 elections (26 April 2011), 26 candidacies (winner and runner-up), 13 terms (29 May 2011 to 29 May 2015), 17 new people, 3 sources.
+
+- **Every record rests on one source, so all are unverified.** The Ghanamma.com pages are syndicated copies of NANA YAW APPIAH's 28 April 2011 compilations; one credits Citi Newsroom/Ghanaweb, the other Vanguard and "Leadership (Abuja)", and the pages name no original outlet. They are treated as one publisher. Imo has a second page (P.M. News, 7 May 2011).
+- **Not entered, no results readable:** Delta (awaiting), Niger (leading only), Taraba and Zamfara (pending), Bauchi, Kaduna, Kano, Oyo, Plateau, Rivers, Sokoto, Yobe. Bloomberg, the Guardian and the Nigerian Tribune archive were blocked. INEC's 2011 report URL, found by search, returns 404; the NDI final report and PSC statements are PDFs and were not downloaded (a download needs the user's yes).
+- **Katsina's date:** Wikipedia's term page shows 28 April; the Ghanamma page (dated 28 April) says the result was declared "yesterday", which fits 26 April. 26 April is entered.
+- **Imo:** inconclusive on the first count; supplementary on 6 May; the rescheduled poll failed in Oguta and INEC excluded it. The first-count figures and the supplementary figures are not separated; 336,859 and 290,496 are the figures P.M. News prints for the result.
+- **Parties as printed:** ACN is entered as `action-congress`, the key already used for it. Candidates beyond the top two (and ACN's "Senator Araraume" in Imo, whose full name is not printed) are not entered.
+- **Matches by name alone:** Bello Masari (Katsina CPC) to Aminu Masari, Badaru Abubakar (Jigawa ACN) to the existing person, Okey Ezea (Enugu LP) to the 2015 APC candidate of the same name, Abdulfatah Ahmed, Tanko Al-Makura, Rochas Okorocha, Theodore Orji, Godswill Akpabio, Ibrahim Dankwambo.
+- **Courts:** Borno's tribunal and Court of Appeal retrial (December 2011), Oyo's tribunal (November 2011) are known only from P.M. News headlines and not entered.
