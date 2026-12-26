@@ -53,8 +53,8 @@ ogun-gov-2007-daniel,ogun-gov-2007,gbenga-daniel,pdp,,on_ballot,426132,won,vangu
 ogun-gov-2007-amosun,ogun-gov-2007,ibikunle-amosun,anpp,,on_ballot,135149,lost,vanguard-ogun-tribunal-2009;vanguard-ogun-2011;wiki-2007-ogun,,,Votes from Wikipedia only. Vanguard 2011 says he ran in 2007 on the ANPP
 ogun-gov-2011-amosun,ogun-gov-2011,ibikunle-amosun,action-congress,,on_ballot,377487,won,vanguard-ogun-2011,,,
 ogun-gov-2011-olurin,ogun-gov-2011,adetunji-olurin,pdp,,on_ballot,188698,lost,vanguard-ogun-2011,,,
-ogun-gov-2015-amosun,ogun-gov-2015,ibikunle-amosun,apc,,on_ballot,306988,won,channels-ogun-gov-2015,,,
-ogun-gov-2015-isiaka,ogun-gov-2015,gboyega-isiaka,pdp,,on_ballot,201440,lost,channels-ogun-gov-2015,,,
+ogun-gov-2015-amosun,ogun-gov-2015,ibikunle-amosun,apc,,on_ballot,306988,won,channels-ogun-gov-2015;icir-oyo-ogun-2015,,,
+ogun-gov-2015-isiaka,ogun-gov-2015,gboyega-isiaka,pdp,,on_ballot,201440,lost,channels-ogun-gov-2015;icir-oyo-ogun-2015,,,
 ogun-gov-2019-abiodun,ogun-gov-2019,dapo-abiodun,apc,,on_ballot,241670,won,channels-ogun-gov-2019;inec-ogun-gov-2019,,,
 ogun-gov-2019-akinlade,ogun-gov-2019,adekunle-akinlade,apm,,on_ballot,222153,lost,channels-ogun-gov-2019;inec-ogun-gov-2019,,,
 ogun-gov-2023-abiodun,ogun-gov-2023,dapo-abiodun,apc,,on_ballot,276298,won,channels-ogun-gov-2023;legit-gov-2023-breakdown;thisday-gov-2023,,,
@@ -239,24 +239,40 @@ enugu-gov-2015-ugwuanyi,enugu-gov-2015,ifeanyi-ugwuanyi,pdp,,on_ballot,282277,wo
 enugu-gov-2015-ezea,enugu-gov-2015,okey-ezea,apc,,on_ballot,43839,lost,channels-enugu-gov-2015,,,
 imo-gov-2015-okorocha,imo-gov-2015,rochas-okorocha,apc,,on_ballot,416996,won,channels-imo-gov-2015;channels-live-2015,,,
 imo-gov-2015-ihedioha,imo-gov-2015,emeka-ihedioha,pdp,,on_ballot,320705,lost,channels-imo-gov-2015;channels-live-2015,,,
-kaduna-gov-2015-el-rufai,kaduna-gov-2015,nasir-el-rufai,apc,,on_ballot,1117635,won,channels-kaduna-gov-2015;channels-live-2015,,,
-kaduna-gov-2015-yero,kaduna-gov-2015,mukhtar-yero,pdp,,on_ballot,485833,lost,channels-kaduna-gov-2015,,,"Incumbent governor. Channels prints ""Muhktar"""
-kano-gov-2015-ganduje,kano-gov-2015,abdullahi-ganduje,apc,,on_ballot,1546434,won,channels-kano-gov-2015,,,
-kano-gov-2015-takai,kano-gov-2015,salihu-takai,pdp,,on_ballot,509726,lost,channels-kano-gov-2015,,,
+kaduna-gov-2015-el-rufai,kaduna-gov-2015,nasir-el-rufai,apc,,on_ballot,1117635,won,channels-kaduna-gov-2015;channels-live-2015;icir-19-states-2015,,,
+kaduna-gov-2015-yero,kaduna-gov-2015,mukhtar-yero,pdp,,on_ballot,485833,lost,channels-kaduna-gov-2015;icir-19-states-2015,,,"Incumbent governor. Channels prints ""Muhktar"""
+kano-gov-2015-ganduje,kano-gov-2015,abdullahi-ganduje,apc,,on_ballot,1546434,won,channels-kano-gov-2015;pmnews-apc-wins-2015;icir-19-states-2015,,,
+kano-gov-2015-takai,kano-gov-2015,salihu-takai,pdp,,on_ballot,509726,lost,channels-kano-gov-2015;pmnews-apc-wins-2015;icir-19-states-2015,,,
 kwara-gov-2015-ahmed,kwara-gov-2015,abdulfatah-ahmed,apc,,on_ballot,295832,won,channels-kwara-gov-2015;channels-live-2015,,,Incumbent governor
 kwara-gov-2015-ajibola,kwara-gov-2015,simeon-ajibola,pdp,,on_ballot,115220,lost,channels-kwara-gov-2015,,,
-nasarawa-gov-2015-al-makura,nasarawa-gov-2015,tanko-al-makura,apc,,on_ballot,309746,won,channels-nasarawa-gov-2015;channels-live-2015;channels-nasarawa-oath-2015,,,"Incumbent governor, sworn in for a second term"
-nasarawa-gov-2015-maku,nasarawa-gov-2015,labaran-maku,apga,,on_ballot,178983,lost,channels-nasarawa-gov-2015;channels-nasarawa-tribunal-2015,,,"Petitioned the tribunal, which dismissed it on 30 September 2015"
+nasarawa-gov-2015-al-makura,nasarawa-gov-2015,tanko-al-makura,apc,,on_ballot,309746,won,channels-nasarawa-gov-2015;channels-live-2015;channels-nasarawa-oath-2015;pmnews-apc-wins-2015,,,"Incumbent governor, sworn in for a second term"
+nasarawa-gov-2015-maku,nasarawa-gov-2015,labaran-maku,apga,,on_ballot,178983,lost,channels-nasarawa-gov-2015;channels-nasarawa-tribunal-2015;pmnews-apc-wins-2015,,,"Petitioned the tribunal, which dismissed it on 30 September 2015"
 rivers-gov-2015-wike,rivers-gov-2015,nyesom-wike,pdp,,on_ballot,1029102,won,channels-rivers-gov-2015;channels-live-2015;channels-sc-wike-2016,,,Nullified by the tribunal and Court of Appeal; restored by the Supreme Court
 rivers-gov-2015-peterside,rivers-gov-2015,dakuku-peterside,apc,,on_ballot,124896,lost,channels-rivers-gov-2015;channels-rivers-tribunal-2015,,,Petitioner at the tribunal
-sokoto-gov-2015-tambuwal,sokoto-gov-2015,aminu-tambuwal,apc,,on_ballot,647609,won,channels-sokoto-gov-2015;channels-live-2015,,,Speaker of the House of Representatives at the time; party from the live blog
+sokoto-gov-2015-tambuwal,sokoto-gov-2015,aminu-tambuwal,apc,,on_ballot,647609,won,channels-sokoto-gov-2015;channels-live-2015;icir-19-states-2015,,,Speaker of the House of Representatives at the time; party from the live blog
 sokoto-gov-2015-wali,sokoto-gov-2015,abdallah-wali,pdp,,on_ballot,269074,lost,channels-sokoto-gov-2015,,,Printed as Senator Abdallah Wali
 taraba-gov-2015-ishaku,taraba-gov-2015,darius-ishaku,pdp,,on_ballot,369318,won,channels-taraba-gov-2015;channels-sc-taraba-2016,,,"Channels prints ""Darius Ishiaku"" once"
 taraba-gov-2015-alhassan,taraba-gov-2015,aisha-alhassan,apc,,on_ballot,275984,lost,channels-taraba-gov-2015;channels-sc-taraba-2016,,,"Printed as Aisha, Aishat and Aishatu Alhassan across the pages; her petition was dismissed by the Supreme Court"
-yobe-gov-2015-gaidam,yobe-gov-2015,ibrahim-gaidam,apc,,on_ballot,334847,won,channels-yobe-gov-2015;channels-live-2015;channels-yobe-oath-2015,,,Incumbent governor
-yobe-gov-2015-waziri,yobe-gov-2015,adamu-maina-waziri,pdp,,on_ballot,179700,lost,channels-yobe-gov-2015,,,
-plateau-gov-2015-lalong,plateau-gov-2015,simon-lalong,apc,,on_ballot,564894,won,dailytrust-gov-results-2015;channels-plateau-certificate-2015,,,Party and votes from Daily Trust only
-plateau-gov-2015-pwajok,plateau-gov-2015,gyang-pwajok,pdp,,on_ballot,520572,lost,dailytrust-gov-results-2015,,,Daily Trust only
-kebbi-gov-2015-bagudu,kebbi-gov-2015,atiku-bagudu,apc,,on_ballot,477376,won,dailytrust-gov-results-2015;channels-kebbi-sc-2015,,,
+yobe-gov-2015-gaidam,yobe-gov-2015,ibrahim-gaidam,apc,,on_ballot,334847,won,channels-yobe-gov-2015;channels-live-2015;channels-yobe-oath-2015;icir-19-states-2015,,,Incumbent governor
+yobe-gov-2015-waziri,yobe-gov-2015,adamu-maina-waziri,pdp,,on_ballot,179700,lost,channels-yobe-gov-2015;icir-19-states-2015,,,
+plateau-gov-2015-lalong,plateau-gov-2015,simon-lalong,apc,,on_ballot,564894,won,dailytrust-gov-results-2015;channels-plateau-certificate-2015;icir-19-states-2015,,,Party and votes from Daily Trust only
+plateau-gov-2015-pwajok,plateau-gov-2015,gyang-pwajok,pdp,,on_ballot,520572,lost,dailytrust-gov-results-2015;icir-19-states-2015,,,Daily Trust only
+kebbi-gov-2015-bagudu,kebbi-gov-2015,atiku-bagudu,apc,,on_ballot,477376,won,dailytrust-gov-results-2015;channels-kebbi-sc-2015;pmnews-apc-wins-2015,,,
 kebbi-gov-2015-sarkin-yaki,kebbi-gov-2015,bello-sarkin-yaki,pdp,,on_ballot,293443,lost,dailytrust-gov-results-2015;channels-kebbi-sc-2015,,,"Daily Trust prints ""Sarkin-Yaki Bello""; Channels prints ""Bello Sarkin Yaki"". Petitioner at the Supreme Court"
-adamawa-gov-2015-bindow,adamawa-gov-2015,jibrilla-bindow,apc,,on_ballot,,won,channels-live-2015;dailytrust-gov-results-2015,,,"Votes not found. Party from Daily Trust’s running page, where it prints him as leading"
+adamawa-gov-2015-bindow,adamawa-gov-2015,jibrilla-bindow,apc,,on_ballot,362329,won,channels-live-2015;dailytrust-gov-results-2015;pmnews-apc-wins-2015;icir-19-states-2015,,,"Party and votes: PM News and ICIR both print APC and 362,329"
+bauchi-gov-2015-abubakar,bauchi-gov-2015,mohammed-abdullahi-abubakar,apc,,on_ballot,654934,won,okaynews-bauchi-2015;icir-19-states-2015,,,"Pages print ""Mohammed Abubakar""; matched to the existing person by name alone. Incumbent party and date of the term not checked"
+bauchi-gov-2015-jatau,bauchi-gov-2015,auwal-jatau,pdp,,on_ballot,282650,lost,okaynews-bauchi-2015;icir-19-states-2015,,,OkayNews prints Auwal Jatau; ICIR prints Mohammed Jatau
+gombe-gov-2015-dankwambo,gombe-gov-2015,ibrahim-dankwambo,pdp,,on_ballot,285369,won,icir-gombe-2015;icir-19-states-2015,,,Incumbent governor
+gombe-gov-2015-yahaya,gombe-gov-2015,inuwa-yahaya,apc,,on_ballot,205132,lost,icir-gombe-2015;icir-19-states-2015,,,"ICIR prints ""Inuwa Yahya"" on the 19-states page. Won the 2019 election"
+jigawa-gov-2015-badaru,jigawa-gov-2015,badaru-abubakar,apc,,on_ballot,648045,won,dailytrust-jigawa-2015;icir-19-states-2015,,,
+jigawa-gov-2015-ringim,jigawa-gov-2015,aminu-ringim,pdp,,on_ballot,479447,lost,dailytrust-jigawa-2015;icir-19-states-2015,,,
+katsina-gov-2015-masari,katsina-gov-2015,aminu-masari,apc,,on_ballot,943085,won,businessday-katsina-2015;icir-19-states-2015,,,
+katsina-gov-2015-nashuni,katsina-gov-2015,musa-nashuni,pdp,,on_ballot,476768,lost,businessday-katsina-2015;icir-19-states-2015,,,
+niger-gov-2015-bello,niger-gov-2015,abubakar-sani-bello,apc,,on_ballot,593702,won,pmnews-apc-wins-2015,,,
+niger-gov-2015-nasko,niger-gov-2015,umar-nasko,pdp,,on_ballot,239772,lost,pmnews-apc-wins-2015,,,
+oyo-gov-2015-ajimobi,oyo-gov-2015,abiola-ajimobi,apc,,on_ballot,327310,won,icir-oyo-ogun-2015;channels-live-2015;channels-oyo-tribunal-2015,,,"Incumbent governor, the first in the state to be re-elected (a search summary; not on pages read). ICIR prints the votes as ""327,31o"""
+oyo-gov-2015-ladoja,oyo-gov-2015,rashidi-ladoja,accord,,on_ballot,254520,lost,icir-oyo-ogun-2015;channels-oyo-tribunal-2015,,,"The ICIR page prints the Accord Party’s 254,520 without a name; Channels names Ladoja as the Accord candidate. Petitioner at the tribunal"
+zamfara-gov-2015-yari,zamfara-gov-2015,abdulaziz-yari,apc,,on_ballot,716964,won,pmnews-zamfara-2015,,,Incumbent governor
+zamfara-gov-2015-shinkafi,zamfara-gov-2015,mamuda-shinkafi,pdp,,on_ballot,201938,lost,pmnews-zamfara-2015,,,"PM News prints ""Alhaji Mamuda Shinkafi"""
+adamawa-gov-2015-gundiri,adamawa-gov-2015,marcus-gundiri,sdp,,on_ballot,181806,lost,pmnews-apc-wins-2015;icir-19-states-2015,,,"Printed ""Engr Marcus Gundiri"" (PM News) and ""Markus Gundiri"" (ICIR)"
+adamawa-gov-2015-ribadu,adamawa-gov-2015,nuhu-ribadu,pdp,,on_ballot,98917,lost,pmnews-apc-wins-2015;icir-19-states-2015,,,"Printed ""Mallam Nuhu Ribadu"" (PM News)"

@@ -244,3 +244,16 @@ Same method as batch 1 (pages read in full by a fetch agent; no search-summary f
 - **Oath dates:** Channels says Wike and Gaidam were sworn in "on Friday"; 29 May 2015 was a Friday. Al-Makura's page gives no calendar date.
 - **Courts not yet entered:** Oyo's tribunal (27 Oct 2015, read, but the Oyo election is not entered yet), Gombe's Supreme Court retrial order (27 Oct 2015), the Plateau tribunal, and Yobe's Supreme Court ruling (2017).
 - **Still to do for 2015:** Bauchi, Borno, Gombe, Jigawa, Katsina, Niger, Oyo and Zamfara. No Channels declaration page turned up for any of them in searches; a different outlet or Wikipedia's state pages may be needed.
+
+## Governors 2015 batch 3: Bauchi, Gombe, Jigawa, Katsina, Niger, Oyo, Zamfara (26 Dec 2026)
+
+7 elections, 16 candidacies, 7 terms, 9 new people, 1 ruling, 9 sources. Channels had no readable declaration page for these, so the sources are Daily Trust, ICIR, P.M. News, OkayNews and BusinessDay. The same pages also added second sources to Kano, Kaduna, Yobe, Plateau, Sokoto, Adamawa, Nasarawa, Kebbi and Ogun, and filled in Adamawa's votes and two more candidates.
+
+- **Borno is NOT entered.** The only readable source is Wikipedia (Shettima APC 649,913; Gambo Lawan PDP 34,731 per its table, with the lead and text giving other numbers). Daily Post, Premium Times (a Cloudflare challenge), the Wayback Machine, The Guardian and ThisDay were all blocked. Wikipedia cites Daily Post, Reuters, Premium Times and Legit pages that could be tried another way.
+- **ICIR's "APC Wins Governorship Election In 19 States" was only read in part.** The first 39,919 of 51,457 characters came through verbatim; the rest was machine-summarised and is not used. Its summary rows (for example Enugu 482,227 against Channels' 282,277) are known to be unreliable.
+- **Source conflicts, none settled:** Plateau (Daily Trust 564,894 and 520,572 against ICIR 564,913 and 520,627), Sokoto (Channels 647,609 against ICIR 645,389), Katsina (BusinessDay and ICIR 943,085 and 476,768 against a search summary quoting 943,815 and 496,768 from a Channels page not read), Bauchi's runner-up (Auwal Jatau on OkayNews, Mohammed Jatau on ICIR).
+- **Oyo:** ICIR prints the winner's votes as "327,31o"; 327,310 is entered on that and on search results. The Labour Party's third place (184,111) is not named on the pages read. The Oyo tribunal ruling (27 Oct 2015) is entered; a Channels page of 15 October on the Court of Appeal is not, because its relation to the tribunal's ruling is unclear.
+- **Katsina:** BusinessDay's page has no date or byline, so the source has no published date.
+- **Gombe:** the Supreme Court retrial order (Channels, 27 Oct 2015) has no ruling date printed and is not entered.
+- **Matches by name alone:** Mohammed Abubakar (Bauchi) to Mohammed Abdullahi Abubakar; Inuwa Yahaya, Badaru Abubakar, Aminu Ringim, Aminu Masari, Abubakar Sani Bello, Umar Nasko and Atiku Bagudu to existing people.
+- **Still to do for 2015:** Borno; extra court rulings (Plateau, Yobe 2017, Benue, Delta, Imo, Gombe); the 2015 candidates beyond the top two everywhere; the off-cycle states' terms.
