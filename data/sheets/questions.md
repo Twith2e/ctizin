@@ -216,3 +216,18 @@ Decision: enter terms only where a non-reference page confirms them. Entered: Cl
 - Who administered the 15 December 2020 oath: Channels and Ripples say Lawan, The Tide says the Clerk. The date is the same.
 - Moses Cleopas: the news pages print Cleopas Moses. Wikipedia's article is titled Moses Cleopas. The name order is unconfirmed.
 - Party switches in Wikipedia's log (Abbo, Oduah, Abaribe and others) are not entered.
+
+## Governors 2015 batch 1: Abia, Akwa Ibom, Benue, Cross River, Delta, Ebonyi, Enugu, Imo, Kaduna, Kano, Kwara (26 Dec 2026)
+
+Entered from Channels Television pages read in full by a fetch agent (search-result summaries were not used for any figure; two of them garbled parties). 11 elections, 21 candidacies, 11 terms, 10 new people, 5 court rulings, 16 sources.
+
+- **Only Channels was readable.** TheCable, the Guardian and the Daily Trust roundup were 403 or off-topic; Wikipedia's 2015 overview page returned 404. Every 2015 record here rests on one outlet, so all show as unverified until a second outlet is found. That is the main work left for these 11 states.
+- **Term dates are the constitutional 29 May 2015 to 29 May 2019.** No page read gives an oath date.
+- **Delta, Cross River:** no runner-up is printed on the pages read. Delta has only the winner; Cross River has the winner and the third-placed Labour Party candidate.
+- **Enugu:** Channels does not print Ugwuanyi's party. PDP is taken from the page placing his speech at the PDP campaign office.
+- **Kano:** Channels prints accredited (2,238,369) above votes cast (2,109,811); accredited is not entered.
+- **Kaduna:** the page says 1,660,109 "voted", which does not match 1,710,935 accredited plus the party figures cleanly; not entered.
+- **Abia and Imo** were inconclusive on 11 April and settled in a 25 April supplementary election (Channels live blog). The election date is kept as 11 April.
+- **Courts not yet entered:** Benue's tribunal (21 Sep 2015) and Supreme Court (15 Jan 2016), Delta's tribunal and Court of Appeal (24 Dec 2015), Imo's tribunal (22 Jul 2015) and appeal, Cross River's tribunal (4 Jul 2015, only a headline-level read), the Kaduna petition, and Ebonyi's Supreme Court ruling. The Channels pages are known from search results only.
+- **Identity matches by name alone:** Ikpeazu, Otti, Udom Emmanuel, Ortom, Ayade, Okowa, Umahi, Ugwuanyi, Ihedioha, El-Rufai and Ganduje were matched to existing people.
+- **Still to do for 2015:** Adamawa, Bauchi, Borno, Gombe, Jigawa, Katsina, Kebbi, Nasarawa, Niger, Oyo, Plateau, Rivers, Sokoto, Taraba, Yobe and Zamfara; then the off-cycle states' 2015-era terms.
