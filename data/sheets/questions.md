@@ -231,3 +231,16 @@ Entered from Channels Television pages read in full by a fetch agent (search-res
 - **Courts not yet entered:** Benue's tribunal (21 Sep 2015) and Supreme Court (15 Jan 2016), Delta's tribunal and Court of Appeal (24 Dec 2015), Imo's tribunal (22 Jul 2015) and appeal, Cross River's tribunal (4 Jul 2015, only a headline-level read), the Kaduna petition, and Ebonyi's Supreme Court ruling. The Channels pages are known from search results only.
 - **Identity matches by name alone:** Ikpeazu, Otti, Udom Emmanuel, Ortom, Ayade, Okowa, Umahi, Ugwuanyi, Ihedioha, El-Rufai and Ganduje were matched to existing people.
 - **Still to do for 2015:** Adamawa, Bauchi, Borno, Gombe, Jigawa, Katsina, Kebbi, Nasarawa, Niger, Oyo, Plateau, Rivers, Sokoto, Taraba, Yobe and Zamfara; then the off-cycle states' 2015-era terms.
+
+## Governors 2015 batch 2: Nasarawa, Rivers, Sokoto, Taraba, Yobe, Plateau, Kebbi, Adamawa (26 Dec 2026)
+
+Same method as batch 1 (pages read in full by a fetch agent; no search-summary figures). 8 elections, 15 candidacies, 8 terms, 9 new people, 9 rulings, 17 sources. The rulings include the Supreme Court's 27 January 2016 affirmation of Amosun (Ogun) and Umahi (Ebonyi), which is known only from the Rivers report.
+
+- **Plateau and Kebbi rest on the Daily Trust running results page** (13 April 2015, no byline), which prints them as declared. Channels confirms the winners only through court and certificate pages. Plateau's declaration date and returning officer were not found.
+- **Adamawa has no vote figures.** Channels' live blog says INEC declared Bindow governor-elect at 2:55 AM on 13 April; Daily Trust prints him leading. His party (APC) is from Daily Trust. The runner-up is not entered.
+- **Sokoto:** the body of Channels' declaration page does not print Tambuwal's party; the live blog calls him the APC candidate. An image caption on that page says he left the APC for the PDP, a later event.
+- **Taraba:** the Channels search results mention a tribunal annulment in November 2015 and violence in Wukari; no page read confirms either. The Supreme Court date (11 February 2016) is as the reasons page prints it.
+- **Rivers:** the Court of Appeal ruling (16 December 2015) is known only from the Supreme Court report. The tribunal date is the page's update date. The Supreme Court's reasons date is printed as 12 and 20 February on the same page.
+- **Oath dates:** Channels says Wike and Gaidam were sworn in "on Friday"; 29 May 2015 was a Friday. Al-Makura's page gives no calendar date.
+- **Courts not yet entered:** Oyo's tribunal (27 Oct 2015, read, but the Oyo election is not entered yet), Gombe's Supreme Court retrial order (27 Oct 2015), the Plateau tribunal, and Yobe's Supreme Court ruling (2017).
+- **Still to do for 2015:** Bauchi, Borno, Gombe, Jigawa, Katsina, Niger, Oyo and Zamfara. No Channels declaration page turned up for any of them in searches; a different outlet or Wikipedia's state pages may be needed.
